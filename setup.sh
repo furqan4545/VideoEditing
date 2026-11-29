@@ -55,6 +55,13 @@ if [ -x /opt/homebrew/bin/brew ] && [ ! -d /Applications/VoiceStudio.app ]; then
   /opt/homebrew/bin/brew trust --cask debpalash/tap/voicestudio
   /opt/homebrew/bin/brew install --cask debpalash/tap/voicestudio
 fi
+#    6b. voice-clean: Ali's standard studio finish for generated voices
+#        (.agents/skills/voicestudio/scripts/studio_voice.sh). audio-separator (MIT) in its own venv, outside iCloud.
+#        Its de-reverb model (MelBand-Roformer mono by anvuew, 913 MB) downloads on first use.
+VC_VENV="$HOME/.local/share/voice-clean/.venv"
+[ -x "$VC_VENV/bin/python" ] || uv venv -q --python 3.11 "$VC_VENV"
+uv pip install -q --python "$VC_VENV/bin/python" audio-separator torch onnxruntime
+mkdir -p "$HOME/.local/share/voice-clean/models"
 
 # 7. sound-effects: Python 3.12 with librosa for its sound pass, plus its 109 CC0 sounds.
 #    The sounds are media, so git ignores them; fetch them from the skill's source at the commit we copied.

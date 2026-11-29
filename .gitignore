@@ -24,3 +24,8 @@ downloads/
 
 # Local helper scripts
 .local/
+
+# Junk: Python caches and Playwright's browser logs, page dumps and screenshots
+__pycache__/
+*.pyc
+.playwright-mcp/

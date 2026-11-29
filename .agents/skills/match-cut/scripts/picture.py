@@ -343,11 +343,14 @@ def compare(outgoing, incoming, action):
     )
 
 
-def fixed_crop(frame, size, anchor, target):
-    """Fill the canvas once, positioning the motif within the available crop."""
+def fixed_crop(frame, size, anchor, target, zoom=1.0):
+    """Fill the canvas once, positioning the motif within the available crop.
+
+    zoom > 1 crops tighter than the plain fill, which gives room to put the motif
+    (for example the eyes) on the same screen point in every shot."""
     width, height = size
     ih, iw = frame.shape[:2]
-    scale = max(width / iw, height / ih)
+    scale = max(width / iw, height / ih) * max(1.0, float(zoom))
     cw, ch = max(1, round(width / scale)), max(1, round(height / scale))
     cx, cy = anchor[:2] if anchor else (0.5, 0.5)
     x = int(np.clip(round(cx * iw - target[0] * cw), 0, iw - cw))

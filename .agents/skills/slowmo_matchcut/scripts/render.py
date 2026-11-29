@@ -102,6 +102,9 @@ def read_take(shot, path, shape, span, work):
         filters += [f'scale={sw}:{sh}:force_original_aspect_ratio=increase',
                     f"crop={width}:{height}:x='clip(iw*{focus[0]}-ow/2,0,iw-ow)':"
                     f"y='clip(ih*{focus[1]}-oh/2,0,ih-oh)'"]
+    if shot.get('sharpen'):
+        # Optional light unsharp mask for a crop that is blown up from a small source face.
+        filters.append(f"unsharp=5:5:{float(shot['sharpen']):.2f}:5:5:0")
     filters.append('setsar=1')
     if shot.get('flip'):
         filters.append('hflip')

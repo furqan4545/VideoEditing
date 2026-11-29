@@ -413,16 +413,81 @@ def review_sheets(join_frames, directory):
         sheet.save(directory / f"joins-{k // rows + 1:02}.jpg", quality=89)
 
 
+class Retime:
+    """Sample a decoded excerpt at any time, with optical-flow in-betweens (slow motion)."""
+
+    def __init__(self, frames, rate):
+        self.frames, self.rate = frames, rate
+        h, w = frames[0].shape[:2]
+        self.small = (min(448, w), max(8, round(h * min(448, w) / w)))
+        self.grid = np.stack(
+            np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)),
+            axis=-1,
+        )
+        self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+        self.pair, self.fields = None, None
+
+    def at(self, t):
+        pos = min(max(0.0, t * self.rate), len(self.frames) - 1)
+        i = min(int(pos), len(self.frames) - 2)
+        f = pos - i
+        a, b = self.frames[i], self.frames[i + 1]
+        if f < 0.02 or f > 0.98:
+            return a if f < 0.5 else b
+        if self.pair != i:
+            h, w = a.shape[:2]
+            gray = [
+                cv2.resize(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), self.small, interpolation=cv2.INTER_AREA)
+                for im in (a, b)
+            ]
+            scale = np.array([w / self.small[0], h / self.small[1]], np.float32)
+            self.fields = [
+                cv2.resize(self.flow.calc(x, y, None), (w, h)) * scale
+                for x, y in (gray, gray[::-1])
+            ]
+            self.pair = i
+        left = cv2.remap(a, self.grid - f * self.fields[0], None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        right = cv2.remap(b, self.grid - (1 - f) * self.fields[1], None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return cv2.addWeighted(left, 1 - f, right, f, 0)
+
+
+def slowmo_pictures(shot, plan, warp):
+    """A sudden slow-motion insert: `slowmo` seconds of the source stretched over the shot,
+    eased so the first frames still move at speed and then hang in slow motion."""
+    size = tuple(plan["size"])
+    count, span = shot["frames"], float(shot["slowmo"])
+    rate = float(shot.get("source_rate", 60))
+    decode_size = resized_size(*shot["source_size"], max(size))
+    with video_frames(shot["source"], shot["in_seconds"], rate, decode_size, math.ceil(span * rate) + 2) as frames:
+        clip = list(frames)
+    if len(clip) < 2:
+        raise ValueError(f"Too little footage for slow motion in {shot['source']} at {shot['in_seconds']}s")
+    retime = Retime(clip, rate)
+    lead = float(shot.get("slowmo_lead", 0.12))  # share of the shot that plays near real speed
+    for j in range(count):
+        u = j / max(1, count - 1)
+        # real speed for the lead-in, then the rest of the span spread over the remaining frames
+        fast = min(u, lead) / max(lead, 1e-6)
+        real = min(span * 0.35, lead * count / plan["fps"])
+        t = real * fast + (span - real) * max(0.0, (u - lead) / max(1e-6, 1 - lead))
+        base = retime.at(t)
+        yield warp.apply(fixed_crop(base, size, shot.get("anchor"), plan["target"], shot.get("zoom", 1)))
+
+
 def shot_pictures(shot, plan, warp):
     size = tuple(plan["size"])
     count = shot["frames"]
     anchor = shot.get("anchor")
     target = plan["target"]
+    zoom = shot.get("zoom", 1)
+    if shot.get("slowmo") and not shot["still"] and warp is not None:
+        yield from slowmo_pictures(shot, plan, warp)
+        return
     with ExitStack() as stack:
         if shot["still"]:
             base = read_image(shot["source"])
             if warp is not None:
-                picture = warp.apply(fixed_crop(base, size, anchor, target))
+                picture = warp.apply(fixed_crop(base, size, anchor, target, zoom))
                 yield from repeat(picture, count)
                 return
             frames = repeat(base, count)
@@ -440,7 +505,7 @@ def shot_pictures(shot, plan, warp):
                     f"Source ends before requested frame: {shot['source']} at {shot['in_seconds']}s"
                 )
             if warp is not None:
-                yield warp.apply(fixed_crop(base, size, anchor, target))
+                yield warp.apply(fixed_crop(base, size, anchor, target, zoom))
             else:
                 # Unversioned plans replay the camera movement used by the original renderer.
                 phase = (shot["timeline_frame"] + j) / plan["fps"]

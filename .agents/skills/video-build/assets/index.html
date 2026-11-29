@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composition</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { overflow: hidden; background: #181b1d; }
+    main {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #181b1d;
+      color: #f5eedf;
+      font-family: system-ui, sans-serif;
+    }
+    #subject {
+      position: absolute;
+      top: 48%;
+      left: 0;
+      width: 11vw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #d7e461;
+      transform: translate(-50%, -50%);
+    }
+    #title {
+      position: absolute;
+      width: 37%;
+      margin: 0;
+      font-size: 5vw;
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+  </style>
+</head>
+<body>
+  <main data-video-stage>
+    <div id="subject" data-video-check="subject" aria-hidden="true"></div>
+    <h1 id="title" data-video-check="title"></h1>
+  </main>
+  <script>
+    // Replace the sample beats with the approved copy and timing from VIDEO.md.
+    const beats = [
+      { id: "intro", label: "Introduce", start: 0, end: 2.5, title: "Find the focus.", x: 56, y: 45 },
+      { id: "finish", label: "Resolve", start: 2.5, end: 5, title: "Follow the motion.", x: 12, y: 20 },
+    ];
+    const subject = document.querySelector("#subject");
+    const title = document.querySelector("#title");
+    const duration = beats.at(-1).end;
+    const ready = document.fonts.ready;
+
+    function seek(seconds) {
+      const time = Math.max(0, Math.min(duration, seconds));
+      const beat = beats.find(item => time < item.end) ?? beats.at(-1);
+      const progress = time / duration;
+      const ease = progress * progress * (3 - 2 * progress);
+      subject.style.left = `${25 + 49 * ease}%`;
+      title.textContent = beat.title;
+      title.style.left = `${beat.x}%`;
+      title.style.top = `${beat.y}%`;
+    }
+
+    window.__video = {
+      duration, width: 1920, height: 1080, fps: 30,
+      scenes: beats.map(({ id, label, start, end }) => ({ id, label, start, end })),
+      ready,
+      seek,
+    };
+
+    seek(0);
+  </script>
+</body>
+</html>

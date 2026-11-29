@@ -15,27 +15,45 @@ The 27-second version uses the continuous passage from **0:43 to 1:10** at origi
 - Keep the remaining portraits close. Place the eyes in the same part of the frame and choose compatible gaze directions. The last pass targeted the eye midpoint at 50% across and 40% down. Scrub both sides of each join to judge where the person is looking, their expression and whether the action carries across.
 - Choose deliberate, flattering moments. A previous edit held on a nose wipe in the café projector clip `IMG_3158.MOV`, source 9.13–11.29 seconds. Exclude that interval and other grooming gestures. The separate cyan portrait from 12.07 seconds was accepted.
 
-## Current state on Ali’s Mac
+## Current state on Ali’s Mac (22 Nov 2026, Claude template pass)
 
-Paths below are relative to the VideoEditing repository. The footage, reference, shot plans and exports live locally. A fresh clone needs access to those files to reproduce this exact edit.
+Paths are relative to the VideoEditing repository. Footage, reference, plans and exports are local.
 
 | Artifact | Path |
 |---|---|
-| Latest 27-second export | `downloads/slowmo-matchcut/slowmo-matchcut-eye-match.mp4` |
-| Its editable shot plan | `downloads/slowmo-matchcut/shots-high-notes.json` |
-| Short export and plan | `downloads/slowmo-matchcut/slowmo-matchcut.mp4` and `downloads/slowmo-matchcut/shots.json` |
+| Latest 27-second export (story cut) | `downloads/slowmo-matchcut/slowmo-matchcut-story.mp4` |
+| Rejected: all close-ups at the template size | `downloads/slowmo-matchcut/slowmo-matchcut-template.mp4` |
+| Its editorial shot list (edit this) | `downloads/slowmo-matchcut/edit-high-notes.json` |
+| Its generated renderer plan | `downloads/slowmo-matchcut/shots-high-notes.json` |
+| Rejected Codex draft and plan | `downloads/slowmo-matchcut/slowmo-matchcut-eye-match.mp4`, `shots-high-notes.codex.json` |
+| Saved metadata for every clip in Ali_Insta | `downloads/asset-catalog/Ali_Insta/` (read `notes.json` first) |
 | Downloaded audiovisual reference | `downloads/slowmo-matchcut/reference/Youtube-mPcD-wWNBLk/video.mp4` |
 
-The long draft has 17 shots from five videos and seven photos. It opens at the store counter in `IMG_2482.MOV`, then punches into that take at output 0:01.23. Audio alignment, source-folder membership and eye midpoint placement were checked. Shot selection and gaze continuity still need editorial review.
+Why the Codex draft failed: it held the eye midpoint at 50%/40% but the face size jumped between 0.13 and 0.23 of the
+frame width (reference close-ups: 0.10-0.15), so faces were up to 2x too big ("right in my mouth") and each eye jumped at
+every cut. It also used a nostril-angle selfie (IMG_2267) and a tea-bag take with the gaze down (IMG_2635).
 
-The renderer consumes an authored JSON shot list. The agent selects takes, source intervals and framing. On the timed plan, `at` is an absolute time in the reference soundtrack. `start` and `span` describe the interval inside the chosen visual source. The Swift helper measures eye positions. Evaluate gaze direction and performance by watching the frames.
+Ali rejected the all-close-up template pass ("why are all the scenes super close up", "don't show my face all the
+time", "show a story"). The story cut follows the reference's rhythm: mostly wide and medium scenes with him centred,
+only three zoom-ins (the pantry punch-in, the laughing flash, the cyan finish) and two photo bursts with the eyes on
+one point. Story: pantry wide (IMG_2482) -> zoom in -> lifting (Gym/IMG_2589 7.8) -> flash freeze arms wide on the hill
+(IMG_1635) -> gym physique silhouette (IMG_2449) -> driving (IMG_9029, violet) -> night pool (IMG_1568, gesture) ->
+night out with friends (IMG_2157) -> burst: forest smile, ocean hands-frame, event booth, paintball laugh -> eating
+(IMG_8528) -> on stage (IMG_3771) -> laughing flash (IMG_9092, zoom in) -> puts headphones on at the desk (IMG_2641 16.2,
+gesture) -> burst: laptop by the palms, working late -> ocean (IMG_9130) -> portrait (IMG_1456) -> cyan close (IMG_3158
+12.07, zoom in). Wide shots with no face use `focus`; close-ups use eye spacing 0.09, bursts 0.07.
 
-Run this from the repository root to reproduce the long cut in a separate review file.
+Limits of the footage: almost every video is a 1080x1920 arm's-length selfie whose face is already bigger than the
+template in a 16:9 crop, so only a few moments fit; the only true establishing wides (IMG_2482, IMG_2641, IMG_2635) have
+faces so small that their punch-in is a ~3x blow-up. A vertical 1080x1920 version would fit far more of the selfies.
+
+Rebuild from the repository root:
 
 ```sh
 project=downloads/slowmo-matchcut
-~/.claude/skills/slowmo_matchcut/scripts/slowmo-matchcut \
-  --plan "$project/shots-high-notes.json" \
-  --reference "$project/reference/Youtube-mPcD-wWNBLk/video.mp4" \
-  -o "$project/claude-review.mp4"
+skill=.agents/skills/slowmo_matchcut/scripts
+~/.local/share/onetake/.venv/bin/python $skill/template_plan.py $project/edit-high-notes.json $project/shots-high-notes.json
+$skill/slowmo-matchcut --plan $project/shots-high-notes.json \
+  --reference $project/reference/Youtube-mPcD-wWNBLk/video.mp4 -o $project/claude-review.mp4
+~/.local/share/onetake/.venv/bin/python $skill/check_eyes.py $project/claude-review.mp4 $project/shots-high-notes.json $project/work/check
 ```

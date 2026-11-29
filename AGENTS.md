@@ -16,7 +16,7 @@ Every skill lives in `.agents/skills/<skill-name>/SKILL.md`.
 | `slowmo_matchcut` | Match Cut V2. Recreate the 10.067-second Wasted loop with the original hook, moving portraits, a flash freeze, silhouette flicker, optical-flow slow motion and a cyan hold. Run `.agents/skills/slowmo_matchcut/scripts/slowmo-matchcut`. |
 | `earshot` | Hear sound you can't: describe, match, find moments, check sync to picture, critique a film's audio, make sound effects. Command: `earshot` |
 | `real-sound` | Full soundtrack process for a video from real licensed recordings: cue list, sourcing, mix, QA, mastering, credits, mux. Uses earshot. |
-| `voicestudio` | Local voiceovers with emotion (VoxCPM2), voice cloning and design, transcription and dubbing in 600+ languages (OmniVoice). Talks to the VoiceStudio app at `localhost:3900` (REST or MCP). Personal use only. |
+| `voicestudio` | Local voiceovers with emotion (VoxCPM2, or Fish Audio Drama 3 with inline tags like `[laughs]`, `<whisper>`), voice cloning and design, transcription and dubbing in 600+ languages (OmniVoice). Talks to the VoiceStudio app at `localhost:3900` (REST or MCP). Every new generated audio of Ali's voice follows his standard workflow: `.agents/skills/voicestudio/scripts/make_voice.py SCRIPT.txt OUT_DIR` (Drama 3 clone, 4 takes, word check, studio finish via `studio_voice.sh`, then earshot emotion check). Personal use only. |
 | `sound-effects` | Quick measured sound pass for a motion-graphics video: cue list, beat grid checked against the kicks, one real CC0 sound per cue from a bundled 110-sound kit, mix to -16 LUFS, swap report and credits. From [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics). Script: `.agents/skills/sound-effects/scripts/sound_pass.py` |
 | `real-sfx` | Sound design with real recordings from your own sound libraries: finds the moments (cue list, synth script, HyperFrames timeline, screen recording or the picture), places each sound on the frame at the original level, swaps out synthesized sound instead of doubling it, keeps music and voice, returns MP4 + SFX track + critique. Libraries: `sound-effects`' CC0 recordings + uisfx; add your own with `scripts/setup.py add-library`. By Clipwing. |
 | `onetake` | Short product launch films, teasers and feature demos (10–60 s) as one continuous take: one HTML composition on a library of measured moves, rendered with real motion blur (1080p30 drafts, 4K60 finals) and checked by an oracle that fails a slideshow. From [feitangyuan/onetake](https://github.com/feitangyuan/onetake). **Noncommercial use only** (PolyForm Noncommercial). |
@@ -33,11 +33,24 @@ Every skill lives in `.agents/skills/<skill-name>/SKILL.md`.
 | `insta_zoom_pw_story` | **Only when Ali asks for it by name; never the default story shape.** A script pattern from Hari Ganesh's "AI hears your password from your keyboard" reel: impossible-sounding claim → proof with one name and one number → "how it works and how you'd build one" → a thing the viewer knows → one tiny question (E key against R key) → four drawn steps → the name at the midpoint → why → build recipe → honest catch → close. Beat sheet with word limits, topic test, picture rules, the reference reel's breakdown, an example script. Checker: `.agents/skills/insta_zoom_pw_story/scripts/check_story.py script.md` |
 | `no-cut-edit` | **The default style for every edit of Ali's own video** (since 24 Nov 2026), unless he names another style. Built from two charles.zhengg reels (GPS / quasar, "How does sand think?"). One continuous take with no cuts and no transitions. Zoom OUT for the bigger picture, keep zooming IN while explaining, teach inside a dark cinematic 3D world. The voice calls each zoom ("Let's zoom in. Further."), with scale labels on screen. His face is home base: his room, with the same 3D object floating above his shoulder. He comes back at each new question; joins are pull-backs, push-ins, lean-ins or screen dives. The ending recaps the chain and lands on the opening frame. Built on `paper3d` with `kit/cine-dark.js`, rendered by its fast GPU renderer. Breakdown: `.agents/skills/no-cut-edit/references/breakdown.md`. |
 | `motion-design` | Short brand / SaaS / app motion ads (8–20 s) as code, rendered to 4K: a guided chat flow (brief → assets → ending → numbered storyboard → build + stills review → render → sound), real logo and screenshots as UI flying through 3D space, every shot transforming into the next. Say "start motion design". Not for edits of Ali's own footage. On this Mac: set `CHROME` to Playwright's Chromium and use onetake's Python (see the note at the top of its `SKILL.md`). Scripts: `.agents/skills/motion-design/scripts/` |
+| `app-launch` | Write app launch scripts that explain why to care, expose the familiar workaround, show the real product and result, and give viewers the exact steps to try it. |
 | `claude-story-audit` | **Use it whenever Ali asks to analyze his videos / reels** (why some did better, why one flopped, what to change in scripts). Compares winners with losers on one account by outlier score, runs seven script checks, hunts near-twin pairs, reports one finding with counts and a swap list. Made for Sandcastles (not connected); the note at the top of its `SKILL.md` says how to run it on Instagram Insights numbers and the scripts in `downloads/`. |
+| `video-brief` | Plan a coded motion video in `VIDEO.md` with detailed, general, or delegated direction and optional style frames. |
+| `slop-video-patterns` | Apply a shared checklist for framing, typography, transitions, motion, and sound while planning, building, and reviewing. |
+| `video-build` | Build the approved brief as a seekable HTML composition and check measurements in the browser. |
+| `video-review` | Play and scrub the composition, check a per-second contact sheet, send timestamped notes by scene, and render after approval. |
+
+For this workflow, send small copy, size, color, and within-beat timing fixes to the workspace `video-fixer` agent. Claude Code loads it from `.claude/agents/` and Codex loads it from `.codex/agents/`.
 
 ## Saved voices
 
 - **Dr.pimp voice** (also “Dr.pimp”, “Dr pimp voice” or “Dr Pimp”): the approved clean young male narrator from the VLC + Kakao design reel. When the user asks for this voice, read [its reuse instructions](downloads/voices/dr-pimp/README.md) and use the saved reference and settings in that folder. VoiceStudio profile `71a38679` is named **Dr.pimp voice**; engine **VoxCPM2**. Preserve this identity; do not design a replacement. The folder includes the original clean reference, an approved delivery preview, settings, and a portable profile bundle. Media stays local in ignored `downloads/`.
+
+- **Grumpy Coach voice** (also "the coach voice", "voice 4410"): a 40-year-old teacher, deep, warm, slightly soft and
+  husky, a hint of grumpiness, with range from a curious hush to loud hype and a real laugh. Approved 25 Nov 2026. Read
+  [its README](downloads/voices/grumpy-coach/README.md); VoiceStudio profile `27e7671d`, engine **VoxCPM2**, one line per call
+  with its own direction. First use: the "this design tool will change your life" hook, mixed on Thunderstruck
+  (`downloads/voices/grumpy-coach/mix/mix_hook.py`).
 
 ## Sound effects library
 
@@ -55,6 +68,17 @@ on purpose (media never goes in git). New takes with a set length, peak time or 
 2. If it needs a tool installed, add that install step to `setup.sh`.
 3. Add a row to the table above.
 4. Run `./setup.sh` so the skill also works outside this folder.
+
+## Asset catalog (read before choosing footage)
+
+Every media folder of Ali's has saved metadata in `downloads/asset-catalog/<folder name>/`: per-clip format,
+iCloud state, face data every 0.25 s (eye positions, face size, head angle, gaze, eyes open, hands near face),
+contact sheets and hand-written notes on what happens in each clip, good moments and what to exclude.
+Read it instead of watching clips again: `python3 scripts/asset_catalog/catalog.py show "<folder>" [NAME]`
+and `... moments "<folder>" --sep 0.125` (close-ups that fit a template crop). After new files arrive run
+`~/.local/share/onetake/.venv/bin/python scripts/asset_catalog/catalog.py update "<folder>"` (only new or changed
+files are scanned; `--fetch` downloads iCloud-only ones first). Whenever you watch a clip, add what you learned
+to that folder's `notes.json`. See [downloads/asset-catalog/README.md](downloads/asset-catalog/README.md).
 
 ## Rules
 

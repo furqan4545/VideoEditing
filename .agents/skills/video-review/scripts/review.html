@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video review</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #15171a; color: #f4f5f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 1600px; padding: 24px; }
+  header, .toolbar, .transport, .stage-info { display: flex; gap: 10px; align-items: center; }
+  header { justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 14px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 310px); gap: 18px; }
+  button { background: #272a30; color: inherit; border: 1px solid #464a52; border-radius: 6px; padding: 8px 11px; font: inherit; cursor: pointer; }
+  button:enabled:hover { border-color: #d2d5de; }
+  button.primary { background: #cfdfb2; color: #171f13; border-color: #cfdfb2; }
+  button:disabled, input:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid #cfdfb2; outline-offset: 2px; }
+  #stage { height: min(63vh, 740px); min-height: 230px; display: grid; place-items: center; overflow: hidden; background: #0b0c0e; border: 1px solid #33373d; border-radius: 8px; }
+  #picture { position: relative; overflow: hidden; }
+  iframe { position: absolute; top: 0; left: 0; display: block; border: 0; transform-origin: top left; }
+  #select-region { position: absolute; inset: 0; touch-action: none; }
+  #select-region.selectable { cursor: crosshair; }
+  #region { position: absolute; display: none; pointer-events: none; border: 2px solid #d8ecaa; background: #d8ecaa28; }
+  .transport { flex-wrap: wrap; }
+  #seek { margin: 15px 0 9px; width: 100%; accent-color: #cfdfb2; }
+  .stage-info { margin-left: auto; font-size: .85rem; color: #c5c8cf; }
+  #time, #stamp { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  aside { background: #1e2024; padding: 16px; border: 1px solid #33373d; border-radius: 8px; }
+  label { display: block; margin-bottom: 8px; }
+  textarea { width: 100%; min-height: 90px; resize: vertical; background: #131518; color: inherit; border: 1px solid #464a52; border-radius: 6px; font: inherit; padding: 9px; }
+  form .toolbar { justify-content: space-between; margin: 10px 0 0; flex-wrap: wrap; }
+  form .toolbar label { font-size: .85rem; margin: 0; }
+  #notes { padding: 0; list-style: none; margin: 18px 0 0; }
+  #notes li { border-top: 1px solid #3b3e45; padding: 10px 0; }
+  .note-top { display: flex; gap: 6px; justify-content: space-between; align-items: flex-start; }
+  .note-text { font-size: .9rem; margin: 8px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .small { font-size: .78rem; padding: 4px 7px; }
+  #status { overflow-wrap: anywhere; color: #caccd4; min-height: 1.3em; margin-bottom: 0; }
+  #status[data-error] { color: #ffb9a3; }
+  @media (max-width: 740px) { body { padding: 12px; } main { grid-template-columns: 1fr; } #stage { height: 52vh; } h1 { font-size: 1.15rem; } }
+</style>
+<script type="module" src="/viewer.js"></script>
+</head>
+<body>
+<header>
+  <h1>Video review</h1>
+  <div class="toolbar">
+    <button id="send" disabled>Send notes</button>
+    <button id="approve" class="primary" disabled>Approve &amp; render</button>
+  </div>
+</header>
+<main>
+  <section aria-label="Live composition">
+    <div id="stage">
+      <div id="picture">
+        <iframe id="composition" title="Live composition"></iframe>
+        <div id="select-region" aria-hidden="true"><div id="region"></div></div>
+      </div>
+    </div>
+    <input id="seek" type="range" aria-label="Timeline" min="0" max="0" step="any" value="0" disabled>
+    <div class="transport">
+      <button id="play" disabled>Play</button>
+      <button id="previous" aria-label="Previous frame" disabled>−1 frame</button>
+      <button id="next" aria-label="Next frame" disabled>+1 frame</button>
+      <button id="mute" hidden>Mute</button>
+      <div class="stage-info"><span id="scene"></span><span id="time">0:00.000</span></div>
+    </div>
+    <p id="status" role="status">Loading composition…</p>
+  </section>
+  <aside>
+    <h2>Review notes</h2>
+    <form id="note">
+      <label for="note-text">Note at <span id="stamp">0:00.000</span></label>
+      <textarea id="note-text" maxlength="4000" required disabled></textarea>
+      <div class="toolbar">
+        <label><input id="whole" type="checkbox"> Whole video</label>
+        <button id="add" type="submit" disabled>Add note</button>
+      </div>
+    </form>
+    <ul id="notes"></ul>
+  </aside>
+</main>
+</body>
+</html>

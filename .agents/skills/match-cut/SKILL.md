@@ -65,6 +65,15 @@ swift ~/.agents/skills/match-cut/scripts/arm-phase.swift "$frames" 12 > "$frames
 
 The timestamps are seconds from the sample start. If you seek into a longer clip, add the seek offset. Follow the same arm through each shot. Increasing `elbowDegrees` means extension, and `wrist` gives x and y from the top left as fractions of the frame. Missing arm measurements indicate an obscured or uncertain pose. Check the hands visually when the camera angle changes or another person enters. Use these measurements to adjust the source time and framing in the plan, keeping every shutter cue in place.
 
+## Story cut with sudden slow motion
+
+Ali's approved variation (22 Nov 2026): a fast match cut that tells his day in chapters (morning → workout → coffee → driving → work → sad → happy), each chapter a burst at 10 clicks per second followed by one sudden slow-motion clip. Two optional per-shot fields in a plan make this:
+
+- `"zoom": 1.3` crops tighter than the plain fill so the eyes can sit on the plan's `target` in every picture (keep it low: scenes stay wide, never a face-filling close-up).
+- `"slowmo": 0.6` on a video shot stretches that many source seconds over the shot's frames with optical-flow in-betweens, after a short real-speed lead-in (`slowmo_lead`, default 0.12 of the shot). Set `source_rate` to the clip's real frame rate (30 or 60). The corner warp stays on, and the shot takes one shutter click, so the slow motion lands as one hit and then silence.
+
+`downloads/slowmo-matchcut/story_matchcut.py` builds such a plan from the saved asset catalog (eye positions, no rescanning); render it with `--from-plan`.
+
 ## Watch the joins and finish
 
 Open `match-cut.mp4` and its `joins-*.jpg` sheets. Each row shows the final two outgoing frames and the first two incoming frames. Trace the rim, eye, fingertip or direction of travel across the divider. For action, inspect the gesture at playback speed. A matched optical-flow direction is a candidate and `graphic fallback` flags a weak action match. For stills, compare the first and last frame of a hold for drift, and check a textured corner at viewing size for visible outward streaking. Check the exported duration and the shutter hits in Earshot against the cut frames in the plan. A sequence of N pictures needs N audible clicks and N−1 visible transitions, with the first click at the opening. Check in both directions for extra clicks and silent picture changes.

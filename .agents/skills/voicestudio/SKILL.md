@@ -5,7 +5,8 @@ description: Generate local speech with saved or designed voices, transcribe aud
 
 # VoiceStudio
 
-> **On this Mac.** App: `/Applications/VoiceStudio.app` (Homebrew cask `debpalash/tap/voicestudio`). If
+> **On this Mac.** App: `/Applications/VoiceStudio.app`, **0.5.9-beta.11** since 29 Nov 2026 (installed from the GitHub pre-release
+> DMG over the Homebrew cask `debpalash/tap/voicestudio`, which still says 0.5.7; betas update in-app). If
 > `GET http://localhost:3900/health` fails, start it **hidden** with `open -gj -a VoiceStudio`, wait for
 > `/health`, then hide the window it opens anyway:
 > `osascript -e 'tell application "System Events" to set visible of process "VoiceStudio" to false'`.
@@ -19,11 +20,42 @@ description: Generate local speech with saved or designed voices, transcribe aud
 > | Dubbing / many languages | `omnivoice` (k2-fsa/OmniVoice, 600+ languages, CC-BY-NC) | Tags `[laughter]` `[sigh]` work; no emotion direction. |
 > | Transcription / subtitles | Whisper large-v3 turbo | Step one of every dub. |
 > | Translation for dubs | `nllb` (facebook/nllb-200-distilled-600M, CC-BY-NC-4.0) | Or translate the transcript yourself. |
+> | Clone a voice with Fish Audio | `audiocpp-drama3` (Fish Audio Drama 3, 35B-A3B MoE GGUF Q3_K_S, 44.1 kHz, audio.cpp runtime) | Opt-in, never the default. Clone only (no voice design, no step/guidance sliders, `instruct` is ignored). **Emotion goes in the text as tags**: point tags where the sound lands (`[laughs]`, `[sighs]`) and scoped tags around words (`<shouting>...</shouting>`, `<sad>...</sad>`, `<whisper>...</whisper>`); tags are not read aloud. Takes vary: make 3-4 and keep the best. Ali's profile: `2e476f7b`. Needs ~20-24 GB of GPU memory: one heavy model at a time. Fish Audio Community License v1.0: non-commercial / under $500k revenue, no cloning a real person without consent; credit "Built with Fish Audio". |
 >
 > **curl gotcha:** send text fields with `--form-string`, never `-F`. A `-F` value that starts with `(` opens a
 > nested multipart part in curl, and the engine then reads the request's own headers aloud. Example:
 > `curl -X POST localhost:3900/generate -F engine=voxcpm2 -F language=English --form-string "text=(warm, excited) Hi!"`
 > Check every take by transcribing it (`/v1/audio/transcriptions`) before you call it done.
+>
+> **Ali's standard voice workflow (29 Nov 2026: "this will be my audio settings", "we will reuse them whenever we
+> generate a new audio").** Every new generated audio of his voice goes through these steps, in order:
+> 1. **Script** with Drama 3 tags, kept short: point tags `[pause]` `[laughs]` `[sighs]` `[creepy, slow horror laugh]`,
+>    scoped tags `<whisper>..</whisper>` `<shouting>..</shouting>`, a short style prefix `[low, hushed storyteller voice,
+>    slow]`. Round brackets are spoken. A long prefix made the model replay the reference sentence first. Model script:
+>    `downloads/voices/ali-fish-drama3/story/script.txt` (the approved horror story).
+> 2. **Generate + check + finish in one command:**
+>    `.agents/skills/voicestudio/scripts/make_voice.py SCRIPT.txt OUT_DIR [--takes 4]`. It uses engine
+>    `audiocpp-drama3`, profile `2e476f7b` "Ali (Fish Drama 3)" and VoiceStudio's default effect preset. It makes
+>    4 takes, transcribes each, rejects missing or wrong words ("Ollie" for "Ali", a dropped line, a scream instead of
+>    words) and spoken tags, then finishes every passing take with `studio_voice.sh`. Writes `report.txt`.
+> 3. **Studio finish** (`scripts/studio_voice.sh IN OUT`, also usable alone): MelBand-Roformer mono de-reverb
+>    (`~/.local/share/voice-clean`) -> `scripts/chains/tight.txt` (high-pass 70 Hz, soft expander that takes the room
+>    tail out, +3 dB at 120 Hz, +1.5 at 230, -2.5 at 450, +1.5 at 3.2 kHz, air shelf at 11 kHz, de-esser, 3:1
+>    compressor) -> one gain to -16 LUFS, peak -1.5 dBFS, mono 48 kHz. It rebuilds the reference
+>    `downloads/voices/ali-fish-drama3/STANDARD_take3_final_tight.wav` bit for bit, and prints the room-tail drop
+>    (`scripts/tail_drop.py`: raw Drama 3 ~19 dB, standard ~38 dB).
+> 4. **Emotion check** with earshot `match` on each passing final (e.g. "a man shouting loudly and urgently",
+>    "a man laughing while talking", "a sad man speaking softly with a sigh", with the other moods as `alts`).
+> 5. **He picks by ear** from the passing finals; send them with the script lines.
+> `--natural` (studio_voice) keeps a little more room: only when he asks. His own camera / lav takes are NOT run
+> through any of this: they stay raw, and you **ask Ali before applying the studio finish to a camera take** (it can
+> distort a real recording). Offer a raw-first A/B of a few lines and wait for his yes.
+> When he says yes for a real mic / camera take, use `studio_voice.sh IN OUT --mic` (his pick "B", 29 Nov mic test).
+> It skips de-reverb and uses `scripts/chains/mic_thick.txt`: +6 dB at 105 Hz and +3 at 180 (thickness), -4.5 at 400
+> (box), -3 at 900 (honk), -4.5 at 4.5 kHz (thin bite), air shelf, 4:1 compression, -16 LUFS. Reference:
+> `downloads/voices/mic-test-2026-11-29/STANDARD_mic_thick_B.wav`. Never match a real mic to the Drama 3 standard's tone:
+> it made him "boxy" (the generated voice has little 2-6 kHz and a 1.25 kHz bump). Before/after = the raw at its TRUE
+> level first ("in raw you increased loudness?"). `scripts/ltas.py A B` prints tone side by side.
 >
 > The user accepted the non-commercial licenses for **personal use only**: say so if they ask for client or
 > monetized work. Save generated voice and dubs under the VideoEditing repo's `downloads/` (git-ignored). Clone
