@@ -27,7 +27,7 @@ onetake is PolyForm Noncommercial: personal reels are fine, tell Ali before a fi
    in the **lower third** (y ~1385), and **never dark-on-dark**: run `examples/reel40/tools/capplan.py` to place every
    chunk (see the cinematic rules below).
 5. **Voice on top, music low.** Music stem at least 15 LU under the voice stem; check the loudest music moments one
-   by one. His raw voice gets only the 1.10x speed-up and one gain per line.
+   by one. His mic take goes through the studio finish (AGENTS.md rule), then the 1.10x speed-up and one gain per line.
 6. **One take, no cuts.** Every change of place or scale is a camera move (dive, pull-out, whip, a ride on something
    that moves). His own footage appears as a `print` standing on the paper; the camera can fly through a hole in it.
 7. **The look:** white paper ground and sky, black / white / grey objects with real materials and soft shadows, colour

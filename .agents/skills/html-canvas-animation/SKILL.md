@@ -29,7 +29,7 @@ For a 3D world (real 3D objects) use the `paper3d` skill instead; this one is th
 4. **Captions: reel 13 style** (built in): SF 600 black, one blue New York italic key word, soft shadow, no box, no
    flicker, up to 4 words a line, white over dark picture automatically. If he asks for the "simple story tell
    caption", load that skill's file and set `CAP_OFF = true`.
-5. **His voice:** raw, 1.10x (`atempo`), one gain per line, **0.2 s of breathing room after every sentence** (built in:
+5. **His voice:** studio finish first (AGENTS.md rule), 1.10x (`atempo`), one gain per line, **0.2 s of breathing room after every sentence** (built in:
    `cut/pauses.py` + the two clocks). Hook on camera; he is a photo card at only a few moments (hook, the turn, the close).
 6. **Sound:** music at least 15 LU under the voice (check the loudest moments); few soft cinematic effects at one level
    about 11 dB under the voice; no pen / marker strokes, no pops, no dings; a breath of music silence before the big
@@ -60,7 +60,7 @@ shows the conventions; delete `scenes/demo.js` when your scenes exist.
 | `film/comp.html` | loads everything and calls `startFilm({ aliShow, keys })`: Ali's on-camera moments and the master camera |
 | `film/thumb.html` | the thumbnail: one frame of the film's world + the question in SF 600 with one red italic key word |
 | `cut/transcribe_take.py`, `cut/runs_words.py`, `cut/check_spots.py`, `cut/build.py`, `cut/piece_words_turbo.py`, `cut/pauses.py` | find every try (each speech stretch re-heard with the turbo model) → pick the best try of each line (a piece can splice parts of two tries) → cut + 1.10x + frames for on-camera pieces → exact word times per piece → the 0.2 s pauses |
-| `sound/cues.py`, `sound/mix.py` | the hand-picked cue list → the mix (voice raw, music low with a drop before the reveal, effects at one level) |
+| `sound/cues.py`, `sound/mix.py` | the hand-picked cue list → the mix (voice studio-finished, music low with a drop before the reveal, effects at one level) |
 | `tools/render_fast.py` + `tools/fast_frame.js` | the renderer: onetake's frames bit for bit, ~5x faster (reads the canvas instead of a PNG screenshot per sample) |
 | `tools/render_local.py` | the old renderer (onetake's `render.py` + file access), the fallback when `render_fast.py` refuses a page |
 | `tools/pstills.py`, `tools/capdark.py`, `tools/preview_partial.sh`, `tools/dump_events.py`, `tools/thumb.py`, `tools/swapcheck.py` | contact sheets (`--view`, `--full`), caption black/white per line, the first N seconds while rendering, the scenes' sound proposals, the thumbnail PNG, two frames compared |

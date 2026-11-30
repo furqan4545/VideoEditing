@@ -35,7 +35,7 @@ animation places sit around it; the camera whips between them.
 7. **A little fun, cinematic sound.** A dry visual joke per scene at most (the 🤞 under the question mark, a logo that drops
    and makes its tile shudder, customers hopping over to him). Sound: cinematic whooshes on whips, soft hits on reveals,
    a click on taps, one boom on the "best part" punch-in; all at one level, music ≥15 LU under the voice.
-8. Everything from html-canvas-animation still holds: his voice raw at 1.10x, 0.2 s after every sentence, his LAST complete
+8. Everything from html-canvas-animation still holds: his mic through the studio finish (AGENTS.md rule), then 1.10x, 0.2 s after every sentence, his LAST complete
    try of each line (captions follow what he said), reel 13 captions (black / white per line from `tools/capdark.py`), IG
    opening title (`TITLE_LINES` in story.js), CTA kept as he recorded it, no edits in `film/` while a render runs.
 

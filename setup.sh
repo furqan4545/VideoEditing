@@ -164,6 +164,11 @@ fi
 "$REPO/.agents/skills/paper3d/scripts/build_three.sh" >/dev/null ||
   echo "Note: could not build the three.js bundle for paper3d. Run: .agents/skills/paper3d/scripts/build_three.sh"
 
+# 13b. talkinghead_yap_v1: the person cut-out for words behind his hair (Robust Video Matting, GPL-3.0; its model downloads on first use).
+RVM_VENV="$HOME/.local/share/rvm/.venv"
+[ -x "$RVM_VENV/bin/python" ] || uv venv -q --python 3.12 "$RVM_VENV"
+uv pip install -q --python "$RVM_VENV/bin/python" torch torchvision pillow numpy
+
 # 14. Make this repo's other skills work in any folder on this Mac
 #    (~/.agents/skills is read by Codex and others, ~/.claude/skills by Claude Code)
 for skill in "$REPO"/.agents/skills/*/; do

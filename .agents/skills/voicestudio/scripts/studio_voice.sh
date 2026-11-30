@@ -5,7 +5,7 @@
 #   2. chains/tight.txt: high-pass 70, soft expander (room tail out), body at 120/230 Hz, -2.5 dB at 450 Hz,
 #      presence 3.2 kHz, air 11 kHz, de-esser, 3:1 compressor
 #   3. one plain gain to -16 LUFS (limiter at -1.5 dBFS), mono 48 kHz
-#   --mic (real mic / camera takes, ONLY after Ali says yes for that take; picked 29 Nov, "B"): no de-reverb (a real mic
+#   --mic (every real mic / camera take, always, since 30 Nov 2026; picked 29 Nov, "B"): no de-reverb (a real mic
 #      is already dry), chains/mic_thick.txt instead: gentle expander, +6 dB at 105 Hz and +3 at 180 (thickness),
 #      -4.5 at 400 (box), -3 at 900 (honk), -4.5 at 4.5 kHz (thin bite), +2 air shelf, de-esser, 4:1 compressor.
 #      Reference: downloads/voices/mic-test-2026-11-29/STANDARD_mic_thick_B.wav. (Matching the Drama 3 standard's

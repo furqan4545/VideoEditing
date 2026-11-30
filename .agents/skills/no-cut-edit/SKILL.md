@@ -138,7 +138,7 @@ A face segment plays one take, continuously. If a line has no clean take for its
 4. Render with `tools/render_gpu.py` (the fast GPU renderer, real motion blur). The screenshot renderer is only a
    fallback.
 5. **Sound:** follow his standing rules:
-   - raw voice, 1.10x plus one gain per line;
+   - his mic through the studio finish (AGENTS.md rule), then 1.10x plus one gain per line;
    - breath after sentences;
    - music at least 15 LU under the voice, moving with it;
    - cinematic real effects at one level on the big zooms and pull-backs;

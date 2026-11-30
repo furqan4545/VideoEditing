@@ -1,0 +1,5 @@
+Cover pictures (30 Nov 2026)
+- imac_g3_cc0.jpg  "IMac G3.JPG", Wikimedia Commons, CC0 (cut out with Apple Vision, from reel 36)
+- atlas.jpg        "Junos Atlas V 551 launch into the blue sky.jpg", NASA, public domain, Wikimedia Commons (lamp posts painted out)
+- tex/oak_veneer_01_*  Poly Haven, CC0 (the table is ray traced in table.py)
+Rebuild: gen_paper_white.py paper_white.png 88 ; build_blank.py ; clean.py ; table.py ; compose.py (text and marker in ink.html)

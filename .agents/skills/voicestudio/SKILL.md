@@ -47,10 +47,9 @@ description: Generate local speech with saved or designed voices, transcribe aud
 > 4. **Emotion check** with earshot `match` on each passing final (e.g. "a man shouting loudly and urgently",
 >    "a man laughing while talking", "a sad man speaking softly with a sigh", with the other moods as `alts`).
 > 5. **He picks by ear** from the passing finals; send them with the script lines.
-> `--natural` (studio_voice) keeps a little more room: only when he asks. His own camera / lav takes are NOT run
-> through any of this: they stay raw, and you **ask Ali before applying the studio finish to a camera take** (it can
-> distort a real recording). Offer a raw-first A/B of a few lines and wait for his yes.
-> When he says yes for a real mic / camera take, use `studio_voice.sh IN OUT --mic` (his pick "B", 29 Nov mic test).
+> `--natural` (studio_voice) keeps a little more room: only when he asks. **His own camera / lav takes ALWAYS get the
+> studio finish before any edit** (30 Nov 2026: "always convert our raw mic audio into studio level"; this replaces the old "stay raw, ask first").
+> For a real mic / camera take use `studio_voice.sh IN OUT --mic` (his pick "B", 29 Nov mic test; output is 5 ms late, shift it back).
 > It skips de-reverb and uses `scripts/chains/mic_thick.txt`: +6 dB at 105 Hz and +3 at 180 (thickness), -4.5 at 400
 > (box), -3 at 900 (honk), -4.5 at 4.5 kHz (thin bite), air shelf, 4:1 compression, -16 LUFS. Reference:
 > `downloads/voices/mic-test-2026-11-29/STANDARD_mic_thick_B.wav`. Never match a real mic to the Drama 3 standard's tone:
