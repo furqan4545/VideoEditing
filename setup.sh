@@ -137,7 +137,7 @@ chmod +x "$HOME/.local/bin/music-intro"
 #     folders from the new tag (keep hyperframes/SKILL.md's "On this Mac" note and hyperframes/LICENSE), and rerun.
 #     HYPERFRAMES_SKIP_SKILLS=1 stops the CLI installing its own skill copies.
 #     Also fetches the Chrome Headless Shell it renders with (~150 MB, in ~/.cache/hyperframes).
-HF_VERSION=0.9.19
+HF_VERSION=0.10.7
 export HYPERFRAMES_SKIP_SKILLS=1
 if [ -x /opt/homebrew/bin/npm ]; then
   [ "$(/opt/homebrew/bin/hyperframes --version 2>/dev/null)" = "$HF_VERSION" ] ||

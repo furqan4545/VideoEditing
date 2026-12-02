@@ -3,22 +3,27 @@ name: hyperframes
 description: Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.
 ---
 
-> **On this Mac (installed by the VideoEditing repo's `setup.sh`).** HyperFrames CLI 0.9.19 is installed globally, so
+> **On this Mac (installed by the VideoEditing repo's `setup.sh`).** HyperFrames CLI 0.10.7 is installed globally, so
 > `npx hyperframes` runs it without a download, and its Chrome Headless Shell is in place for local renders. This is a
 > standalone install, not a plugin. These skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`,
-> `media-use`) are copied from upstream tag `v0.9.19` (commit `b4cc674`, 6 Nov 2026) to match that CLI; the other three
+> `media-use`) are copied from upstream tag `v0.10.7` (commit `194cb4c`, 1 Dec 2026) to match that CLI; the other three
 > are unchanged, and this folder's `LICENSE` (Apache-2.0) covers all four. Always pass `--skip-skills` to `init`.
+> Every new video uses 0.10.7: `npx hyperframes` and this skill's launcher (`scripts/plugin-cli.mjs`) both run it, and
+> `init` writes it into the new project. An old project's `package.json` may still name an older version (0.9.19, 0.10.4); that pin is ignored unless
+> Ali asks for it. Usage telemetry is off by choice: skip the usage note, the `events` beacon and `feedback` below.
+> Caption height follows this workspace's own rules (lower third, about y 1385), not `references/captions.md`.
 > `skills check` and the CLI's stale-skills notice always count this `hyperframes` skill as out of date, because of this
-> note and the `LICENSE` file: that is expected, don't relay it. If they name any other skill, tell the user; the update
+> note and the `LICENSE` file: that is expected, don't relay it. `reverse-any-video` and `style-sampling` count as missing
+> because only these four are copied here: also expected. If they name any other skill, tell the user; the update
 > is changing `HF_VERSION` in the repo's `setup.sh` and re-copying the four folders from the new tag (don't run
 > `hyperframes skills update`: it would write over the links into this repo). Put each video project in the VideoEditing
 > repo's `downloads/` or the user's own folder, never in this skill folder. For sound and voice this workspace also has
 > its own skills: `sfx-cloud` and `real-sfx` (the user's library of real recordings; `real-sfx` reads HyperFrames
 > timelines) and `voicestudio` (local voiceover and cloning); offer them next to the HeyGen options in `/media-use`.
 
-**Plugin installs:** Inside a HyperFrames plugin, follow [plugin execution rules](references/plugin-installation.md).
+**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](references/plugin-installation.md)).
 
-**Usage beacon:** run `npx hyperframes events --skill=hyperframes` once as this skill starts. It sends the skill's name with the CLI's usual telemetry (account-linked when signed in) and honours the opt-out.
+**Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=hyperframes` once as this skill starts.
 
 # HyperFrames
 
@@ -32,7 +37,7 @@ Build what was asked: no voiceover or captions and no new aspect ratio unless th
 
 `npx hyperframes check --json` reports most violations with a `Fix:` line.
 
-1. Every timed element has `class="clip"`, `data-start` and `data-duration` in seconds, and shows over `[start, start + duration)`: land an end state just before its end. `data-track-index` is only a Studio lane; paint order is `z-index`.
+1. Every timed element has `class="clip"`, `data-start` and `data-duration` in seconds, and shows over `[start, start + duration)`: land an end state just before its end. `data-track-index` is only a Studio lane (clips that never overlap share one: `references/format.md`); paint order is `z-index`.
 2. The video's length is the root's `data-duration`: overrun is cut, an early end holds the last frame.
 3. Each composition builds one paused timeline and registers it after its tweens: `window.__timelines["<data-composition-id>"] = tl`.
 4. No `Date.now()`, unseeded `Math.random()`, network fetches, timers or `repeat: -1`. Everything visible is a function of timeline time.
@@ -74,6 +79,9 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 
 | The request | Read |
 | --- | --- |
+| A video to copy or remake | `/reverse-any-video` |
+| An episode in a proven style | `/style-sampling` |
+| Another film's style on a new topic | `references/look.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |
 | Music video | `references/types/music.md` |
@@ -86,4 +94,4 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | Motion: eases, titles, cuts, punch-ins, speed, holds | `references/motion.md` |
 | Scenes, attributes, media, lint; GSAP, Lottie, 3D, canvas | `references/format.md`; `references/runtimes.md` |
 
-Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Copy a video: `/reverse-any-video`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`.
+Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`.
