@@ -164,6 +164,11 @@ fi
 "$REPO/.agents/skills/paper3d/scripts/build_three.sh" >/dev/null ||
   echo "Note: could not build the three.js bundle for paper3d. Run: .agents/skills/paper3d/scripts/build_three.sh"
 
+# 13c. film3d: cinematic 3D films. Builds its own three.js bundle (with model / people loaders). The asset library
+#      (about 550 MB of free models and people, outside iCloud) is fetched on demand: .agents/skills/film3d/scripts/assets.py base
+"$REPO/.agents/skills/film3d/scripts/build_three.sh" >/dev/null ||
+  echo "Note: could not build the three.js bundle for film3d. Run: .agents/skills/film3d/scripts/build_three.sh"
+
 # 13b. talkinghead_yap_v1: the person cut-out for words behind his hair (Robust Video Matting, GPL-3.0; its model downloads on first use).
 RVM_VENV="$HOME/.local/share/rvm/.venv"
 [ -x "$RVM_VENV/bin/python" ] || uv venv -q --python 3.12 "$RVM_VENV"

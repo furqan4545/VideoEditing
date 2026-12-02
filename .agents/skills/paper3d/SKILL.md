@@ -5,6 +5,9 @@ description: Make an animated 3D explainer film for a reel (how-it-works, scienc
 
 # paper3d: a 3D explainer film on white paper, in one take
 
+**Since 1 Dec 2026 every 3D film defaults to the `film3d` skill** (real models, real people, dark cinematic). Use paper3d only when Ali asks
+for the white-paper look.
+
 One HTML composition, a real 3D world (three.js r180), one camera that never cuts. Everything is a pure function of
 time, so onetake's renderer can seek it frame by frame and add real motion blur. First film: reel 15, "How does the
 gate at the supermarket know you did not pay?" (94.7 s), in `downloads/reel15/full/`; Ali's verdict on v1: "This is

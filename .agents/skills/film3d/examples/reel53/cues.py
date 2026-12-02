@@ -1,0 +1,20 @@
+# sound moments of the film, from the spoken words and the camera keys -> sound/events.json
+import json
+s=open('film/timing.js').read(); TM=json.loads(s[s.index('{'):s.rindex('}')+1]); LN=TM['lines']
+def W(key,w,n=0):
+    L=[x for x in TM['words'] if x[3]==key and x[0].lower().strip('.,?!:').startswith(w.lower())]; return L[n][1]
+E=[]
+def ev(t,k,note,d=0): E.append(dict(t=round(t,3),kind=k,note=note,dur=d))
+ev(.55,'pullout','camera lifts off the developer to the stage',1.0); ev(W('vote','four')-.2,'whip','turn to the crowd',.6); ev(W('vote','voted')-.05,'reveal','hands go up'); ev(W('vote','sixty')+.05,'pulse','light columns rise',.6); ev(W('vote','thirteen'),'land','Windows lights'); ev(W('vote','windows',1)-.1,'whip','pass over the rows',.5); ev(11.45,'dive','into one MacBook',.3)
+ev(W('brand','better')-.1,'whip','round the MacBook',.6); ev(W('brand','apple')-.02,'tick','the logo lights'); ev(14.85,'dive','into the logo',.25)
+ev(15.35,'whip','through the racks',.7); ev(W('unix','linux')-.2,'whip','down the aisle',.6); ev(W('unix','clone')-.05,'pulse','the clone is drawn',.6); ev(W('unix','unix',1),'land','the penguin lands'); ev(W('unix','mac')+.25,'pulse','the Mac comes out',.6); ev(W('unix','commands')-.05,'type','commands'); ev(24.55,'dive','into the Mac',.3)
+ev(25.0,'pullout','over the chip city',.6); ev(W('chip','best')+.1,'tick','the chip lights'); ev(W('chip','forty')-.05,'whip','the race',.9); ev(W('chip','chip',2)-.02,'tick','finish line'); ev(29.95,'whip','the charger falls',.8); ev(W('chip','charger')+.01,'land','the charger lands'); ev(W('chip','macbook')+.0,'land','the Air lands'); ev(33.35,'whip','away',.4)
+ev(W('mem','the')+.05,'land','first block'); ev(W('mem','gaming')-.05,'land','block'); ev(W('mem','twenty')+.3,'land','last block'); ev(W('mem','up')-.1,'whip','the tower shoots up',.9); ev(40.95,'whip','down to the rope',.5); ev(W('mem','sixty')-.1,'whip','along the rope',.6); ev(45.0,'whip','away',.35)
+ev(W('lag','chip')+.36,'land','the chip drops in'); ev(W('lag','fifty')-.15,'pulse','fifty pages fly out',.7); ev(W('lag','ten'),'tick','ten apps'); ev(W('lag','video')-.02,'tick','the call'); ev(50.6,'whip','up and away',.4)
+ev(W('proj','plug')+.12,'land','the plug goes in'); ev(W('proj','projector')-.1,'whip','out to the hall',.7); ev(W('proj','forty')-.15,'whip','up to the clock',.7)
+ev(58.40,'pullout','out of the MacBook',.6); ev(W('apps','apps')-.1,'pulse','the phone grows',.6); ev(W('apps','app')-.05,'tick','the app fills'); ev(W('apps','xcode')-.04,'land','hammer'); ev(W('apps','xcode')+.18,'land','hammer'); ev(W('apps','xcode')+.40,'land','hammer'); ev(W('apps','windows')-.25,'whip','over to Windows',.5); ev(W('apps','can')+.02,'land','it bounces off'); ev(64.25,'whip','away',.4)
+ev(W('ai','ten')+.1,'tick','the case opens'); ev(W('ai','billion')+.1,'pulse','money',.8); ev(W('ai','openai',1)-.1,'whip','he walks off',.6); ev(W('ai','made')+.1,'whip','past Windows',.6); ev(W('ai','first')+.3,'tick','ChatGPT is in the Mac'); ev(W('ai','then')+.05,'whip','the second one flies over',.8); ev(W('ai','codex')+.55,'tick','Codex is in the Mac'); ev(73.25,'dive','into the lid',.25)
+ev(73.55,'pullout','out to the penguin',.5); ev(W('linux','free')-.25,'pulse','penguins everywhere',.6); ev(W('linux','man')-.2,'whip','to the man',.7); ev(W('linux','released')+.0,'land','he presses the key'); ev(W('linux','from')-.1,'whip','round to the lid',.7); ev(78.6,'whip','away',.4)
+ev(W('games','games')-.1,'whip','round the gamer',.6); ev(W('games','but')+.12,'pullout','out of his window',.8); ev(W('games','expand')-.05,'whip','over the city',.9); ev(82.30,'dive','into the sun',.3); ev(W('games','mac')-.08,'pulse','the world rises',.8); ev(W('games','is',1)+.1,'whip','back over the crowd',.8); ev(84.98,'dive','into the screen',.3)
+ev(85.40,'pullout','out of the update',.7); ev(W('send','still')-.2,'whip','round to his face',.7); ev(W('send','they')+.15,'whip','days pass',.6); ev(W('send','when')-.02,'tick','skeleton'); ev(W('send','done')+.02,'whip','back to the ring',.5)
+E.sort(key=lambda e:e['t']); json.dump(E,open('sound/events.json','w'),indent=1); print(len(E),'events')
