@@ -10,13 +10,18 @@
 #      -4.5 at 400 (box), -3 at 900 (honk), -4.5 at 4.5 kHz (thin bite), +2 air shelf, de-esser, 4:1 compressor.
 #      Reference: downloads/voices/mic-test-2026-11-29/STANDARD_mic_thick_B.wav. (Matching the Drama 3 standard's
 #      tone instead sounded boxy: never copy the generated voice's EQ onto a real mic.)
-# Usage: studio_voice.sh IN OUT [--natural] [--no-dereverb] [--mic]
+#   --camera (THE DEFAULT for every video Ali gives: phone / camera takes, IMG_*.MOV; rule 9 Dec 2026, reel 59): the
+#      "AI Studio" finish on his real voice = the AI de-reverb (step 1) + chains/tight.txt, the same finish his AI voice
+#      gets. Reel 59: --mic left an iPhone room take reading as "a man talking in a room with echo, recorded on a phone"
+#      (earshot z 3.2, room tail 2.2 s, noise floor -30 dBFS); --camera gave z 2.5, "clean dry studio voice" 96%,
+#      tail 0.87 s, the closest match to his Drama 3 voice. Output is 5 ms late like --mic: shift it back.
+# Usage: studio_voice.sh IN OUT [--camera] [--natural] [--no-dereverb] [--mic]
 set -euo pipefail
-[ $# -ge 2 ] || { echo "usage: $0 IN OUT [--natural] [--no-dereverb] [--mic]" >&2; exit 2; }
+[ $# -ge 2 ] || { echo "usage: $0 IN OUT [--camera] [--natural] [--no-dereverb] [--mic]" >&2; exit 2; }
 IN=$1; OUT=$2; shift 2
 HERE="$(cd "$(dirname "$0")" && pwd)"; VC="$HOME/.local/share/voice-clean"
 CHAIN="$HERE/chains/tight.txt"; DEREVERB=1; MIC=0
-for a in "$@"; do case $a in --natural) CHAIN="$HERE/chains/natural.txt";; --no-dereverb) DEREVERB=0;; --mic) MIC=1; DEREVERB=0; CHAIN="$HERE/chains/mic_thick.txt";; *) echo "unknown $a" >&2; exit 2;; esac; done
+for a in "$@"; do case $a in --camera) MIC=0; DEREVERB=1; CHAIN="$HERE/chains/tight.txt";; --natural) CHAIN="$HERE/chains/natural.txt";; --no-dereverb) DEREVERB=0;; --mic) MIC=1; DEREVERB=0; CHAIN="$HERE/chains/mic_thick.txt";; *) echo "unknown $a" >&2; exit 2;; esac; done
 [ -x "$VC/.venv/bin/audio-separator" ] || { echo "voice-clean missing: run ./setup.sh" >&2; exit 1; }
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 # Mono first (the de-reverb model is mono-only: a stereo file came out silent), then bring the input to -22.6 LUFS,

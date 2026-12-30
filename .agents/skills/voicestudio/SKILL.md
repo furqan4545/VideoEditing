@@ -3,6 +3,11 @@ name: voicestudio
 description: Generate local speech with saved or designed voices, transcribe audio, and automate dubbing or narration workflows through VoiceStudio's REST API or MCP server. Use when the user wants to work with VoiceStudio audio or connect it to an agent or automation.
 ---
 
+> **Ali's REAL voice (any video or mic take he gives): use `scripts/ai_studio_voice.py IN OUT [--ref AI_VOICE.wav ...]`** with `~/.local/share/onetake/.venv/bin/python`.
+> It replaces `studio_voice.sh --camera` for real takes since 30 Dec 2026: same AI de-reverb and chain, plus an EQ fitted to his AI Studio voice from 80 Hz to 16 kHz.
+> The last line must say under 2 dB. `studio_voice.sh` stays for generated voice.
+
+
 # VoiceStudio
 
 > **On this Mac.** App: `/Applications/VoiceStudio.app`, **0.5.9-beta.11** since 29 Nov 2026 (installed from the GitHub pre-release
@@ -49,8 +54,16 @@ description: Generate local speech with saved or designed voices, transcribe aud
 > 5. **He picks by ear** from the passing finals; send them with the script lines.
 > `--natural` (studio_voice) keeps a little more room: only when he asks. **His own camera / lav takes ALWAYS get the
 > studio finish before any edit** (30 Nov 2026: "always convert our raw mic audio into studio level"; this replaces the old "stay raw, ask first").
-> For a real mic / camera take use `studio_voice.sh IN OUT --mic` (his pick "B", 29 Nov mic test; output is 5 ms late, shift it back).
-> It skips de-reverb and uses `scripts/chains/mic_thick.txt`: +6 dB at 105 Hz and +3 at 180 (thickness), -4.5 at 400
+> **Every video Ali gives (phone / camera take, `IMG_*.MOV`): `studio_voice.sh IN OUT --camera`** (rule 9 Dec 2026, reel 59:
+> "whenever I give you my video you need to apply AI Studio voice enhancement on my audio"). `--camera` = the AI de-reverb
+> + `chains/tight.txt`, the same "AI Studio" finish his AI voice gets. On reel 59 `--mic` left the iPhone room in (earshot
+> "a man talking in a room with echo, recorded on a phone" z 3.2, room tail 2.2 s, noise floor -30 dBFS, brightness 644 Hz);
+> `--camera` gave z 2.5, "clean dry studio voice" 96%, tail 0.87 s, brightness 849 Hz, the closest match to his Drama 3 parts.
+> Output is 5 ms late: shift it back. After the finish, ALWAYS check it with earshot `match` ("a man talking in a room with
+> echo, recorded on a phone" against "a clean dry studio voice recording close to the microphone") and `compare` against
+> his AI voice; the room query must not be strong (z >= 3).
+> `--mic` (his pick "B", 29 Nov mic test, no AI) only for a separate dry lav / USB mic file, and only if that earshot check
+> passes; otherwise use `--camera`. It skips de-reverb and uses `scripts/chains/mic_thick.txt`: +6 dB at 105 Hz and +3 at 180 (thickness), -4.5 at 400
 > (box), -3 at 900 (honk), -4.5 at 4.5 kHz (thin bite), air shelf, 4:1 compression, -16 LUFS. Reference:
 > `downloads/voices/mic-test-2026-11-29/STANDARD_mic_thick_B.wav`. Never match a real mic to the Drama 3 standard's tone:
 > it made him "boxy" (the generated voice has little 2-6 kHz and a 1.25 kHz bump). Before/after = the raw at its TRUE
