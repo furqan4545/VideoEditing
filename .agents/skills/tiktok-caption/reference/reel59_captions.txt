@@ -1,0 +1,22 @@
+This is how I / avoid AI detection / in my blogs.
+First, you want the / Claude watermark remover / skill from GitHub.
+The highest rated one / is by Guillaume Meyer.
+Tell Claude to download / that skill and use it whenever / it does any writing.
+Second, you wanna use / an AI humanizer skill.
+You can either use the / highest rated one on GitHub,
+which is / the Blader skill,
+or create your own / skill based on / this paper by Google.
+It discusses / all the AI patterns
+it was able to identify / from 61,000 / writing examples.
+Tell your AI to analyze / all the patterns / discussed in this paper
+and then have it / create a skill
+to remove all those / AI patterns from / all future writing.
+And then have it use / that skill for any / writing you do.
+Here's what / that looks like.
+Claude wrote / this blog post.
+See all the / AI patterns?
+Now run both skills / on the same post.
+Every one of / those patterns / is gone.
+That's it. / Super easy.
+Don't get caught by / misguided AI / detection people.
+Comment {human|“HUMAN”} / and I'll send you / all three links.

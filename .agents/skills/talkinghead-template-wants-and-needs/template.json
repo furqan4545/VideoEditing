@@ -1,0 +1,10 @@
+{
+ "_": "Robert McKeaveney's template (instagram.com/reel/Dg6x99WzwX5), measured on the 1080x1920 frames. Every script reads these numbers. Do not change them for one video.",
+ "frame": [1080, 1920],
+ "eyes": {"band": [200, 618, 880, 718], "line": 668, "dist": 110},
+ "caption": {"band": [140, 979, 920, 1120], "cx": 540, "baseline": 1073, "size": 72, "outline": 7, "color": "#ffffff", "outline_color": "#000000",
+             "max_words": 3, "max_chars": 17, "max_width": 700},
+ "zones": {"top": [286, 224, 793, 415], "bottom": [286, 1156, 793, 1483], "top-wide": [163, 224, 917, 415], "bottom-wide": [163, 1156, 917, 1587]},
+ "never": {"edges": [150, 210, 930, 1600], "buttons": [930, 900, 1080, 1920], "description": [0, 1600, 1080, 1920]},
+ "corner": 20
+}

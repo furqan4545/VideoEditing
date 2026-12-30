@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>tiktok caption</title>
+<style>html,body{margin:0;background:#222}#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+background:radial-gradient(120% 70% at 50% 38%,#4a4038 0%,#2a2622 45%,#121214 100%)}</style></head>
+<body><div id="stage"><div id="overlay" style="position:absolute;inset:0"></div></div>
+<script src="tiktok_caption.js"></script>
+<script>
+// demo.html?t=1.2   the reel 59 hook chunk at 1.2 s (word times from reel 59's timing.js)
+const q = new URLSearchParams(location.search);
+const CHUNKS = [{ t0: 0.0, t1: 2.76, lines: [
+  [{ s: 'This', t0: 0.0 }, { s: 'is', t0: 0.2 }, { s: 'how', t0: 0.34 }, { s: 'I', t0: 0.46 }],
+  [{ s: 'avoid', t0: 0.64 }, { s: 'AI', t0: 0.94 }, { s: 'detection', t0: 1.22 }],
+  [{ s: 'in', t0: 1.56 }, { s: 'my', t0: 1.78 }, { s: 'blogs.', t0: 1.98 }]] }];
+TikTokCaption.mount(document.getElementById('overlay'), { font: 'fonts/MontserratVF.ttf' });
+window.__meta = { dur: 3, fps: 30 };
+window.__seek = t => TikTokCaption.draw(t);
+window.__ready = TikTokCaption.ready.then(() => { TikTokCaption.build(CHUNKS); window.__seek(+(q.get('t') || 1.2)); });
+</script></body></html>
