@@ -174,6 +174,12 @@ RVM_VENV="$HOME/.local/share/rvm/.venv"
 [ -x "$RVM_VENV/bin/python" ] || uv venv -q --python 3.12 "$RVM_VENV"
 uv pip install -q --python "$RVM_VENV/bin/python" torch torchvision pillow numpy
 
+# 13f. film-relight: one clip relit from day to a rainy night. Its own Python (torch, OpenCV, Depth Anything V2 Small, which downloads on
+#      first use, about 100 MB). It also uses the cut-out model of step 13b and Apple's video upscaler, which is built into macOS.
+FR_VENV="$HOME/.local/share/film-depth/.venv"
+[ -x "$FR_VENV/bin/python" ] || uv venv -q --python 3.12 "$FR_VENV"
+uv pip install -q --python "$FR_VENV/bin/python" torch torchvision transformers opencv-python-headless scipy pillow numpy soundfile
+
 # 14. Make this repo's other skills work in any folder on this Mac
 #    (~/.agents/skills is read by Codex and others, ~/.claude/skills by Claude Code)
 for skill in "$REPO"/.agents/skills/*/; do
