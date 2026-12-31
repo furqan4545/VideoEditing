@@ -1,0 +1,68 @@
+{
+ "_": "Music and sounds the script can fetch by name. Nothing is stored in this folder: files are downloaded once into ~/.cache/talking-head-editor. Times are seconds; drop = where the song kicks in.",
+ "music": {
+  "take-this-higher": {
+   "title": "Take this Higher",
+   "artist": "Michael Ramir C.",
+   "url": "https://assets.mixkit.co/music/1012/1012.mp3",
+   "drop": 11.6,
+   "bpm": 124,
+   "license": "Mixkit Stock Music Free License, https://mixkit.co/license/#musicFree"
+  },
+  "lets-move": {
+   "title": "Let's Move",
+   "artist": "Michael Ramir C.",
+   "url": "https://assets.mixkit.co/music/836/836.mp3",
+   "drop": 16.03,
+   "bpm": 120,
+   "license": "Mixkit Stock Music Free License, https://mixkit.co/license/#musicFree"
+  }
+ },
+ "sounds": {
+  "click": {
+   "title": "Click Tick",
+   "artist": "malle99",
+   "at": "peak",
+   "dur": 0.16,
+   "license": "CC0",
+   "page": "https://freesound.org/people/malle99/sounds/384187/",
+   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/tick/fs384187.ogg"
+  },
+  "enter": {
+   "title": "Interface Sounds, click 001",
+   "artist": "Kenney",
+   "at": "peak",
+   "dur": 0.2,
+   "license": "CC0",
+   "page": "https://kenney.nl/assets/interface-sounds",
+   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/click/kenney-interface-click-001.ogg"
+  },
+  "air": {
+   "title": "Whoosh",
+   "artist": "qubodup",
+   "at": "peak",
+   "dur": 0.5,
+   "license": "CC0",
+   "page": "https://freesound.org/people/qubodup/sounds/60013/",
+   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/kit/whoosh.ogg"
+  },
+  "air2": {
+   "title": "Fast simple chop 5",
+   "artist": "dave.des",
+   "at": "peak",
+   "dur": 0.4,
+   "license": "CC0",
+   "page": "https://freesound.org/people/dave.des/sounds/127197/",
+   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/whoosh/fs-127197-fast-simple-chop-5-aif.ogg"
+  },
+  "typing": {
+   "title": "Keyboard typing",
+   "artist": "Breviceps",
+   "at": "start",
+   "dur": 0.7,
+   "license": "CC0",
+   "page": "https://freesound.org/people/Breviceps/sounds/447909/",
+   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/typing/fs-447909-keyboard-typing.ogg"
+  }
+ }
+}
