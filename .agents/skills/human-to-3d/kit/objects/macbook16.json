@@ -1,0 +1,223 @@
+{
+ "name": "MacBook Pro 16 inch, 2021 or later (the one on his desk)",
+ "model": "mbp16hi",
+ "unit": 0.119123,
+ "credit": "Apple MacBook Pro 16 inch 2021 by jc1245, CC BY 4.0, sketchfab.com/3d-models/6a42b31bac064b00a91fbfebec07c852",
+ "about": "x right, y up, z towards the person using it; metres; 0 is the middle of the base on the desk",
+ "points": {
+  "kb_tl": [
+   -0.13924,
+   0.014,
+   -0.0967
+  ],
+  "kb_tr": [
+   0.13924,
+   0.014,
+   -0.0967
+  ],
+  "kb_bl": [
+   -0.13924,
+   0.014,
+   0.01695
+  ],
+  "kb_br": [
+   0.13924,
+   0.014,
+   0.01695
+  ],
+  "base_fl": [
+   -0.16677,
+   0.01346,
+   0.12716
+  ],
+  "base_fr": [
+   0.16677,
+   0.01346,
+   0.12716
+  ],
+  "base_rb": [
+   0.17784,
+   0.01346,
+   -0.08339
+  ],
+  "base_rf": [
+   0.17784,
+   0.01346,
+   0.0953
+  ],
+  "base_lb": [
+   -0.17784,
+   0.01346,
+   -0.08339
+  ],
+  "base_lf": [
+   -0.17784,
+   0.01346,
+   0.0953
+  ]
+ },
+ "parts": {
+  "lid": {
+   "node": "Cube.016_2",
+   "pivot": [
+    0.0,
+    0.01192,
+    -0.12054
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "rest": 110.3,
+   "frame": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -0.3468,
+     0.9379
+    ],
+    [
+     0,
+     -0.9379,
+     -0.3468
+    ]
+   ],
+   "range": [
+    80,
+    135
+   ],
+   "points": {
+    "lid_tl": [
+     -0.17809,
+     0.00357,
+     0.24774
+    ],
+    "lid_tr": [
+     0.17809,
+     0.00357,
+     0.24774
+    ],
+    "lid_bl": [
+     -0.17809,
+     0.00357,
+     0.00596
+    ],
+    "lid_br": [
+     0.17809,
+     0.00357,
+     0.00596
+    ],
+    "lid_tl_": [
+     -0.17809,
+     0.00357,
+     0.23229
+    ],
+    "lid_tr_": [
+     0.17809,
+     0.00357,
+     0.23229
+    ]
+   }
+  }
+ },
+ "edges": {
+  "kb_top": [
+   "kb_tl",
+   "kb_tr"
+  ],
+  "kb_bottom": [
+   "kb_bl",
+   "kb_br"
+  ],
+  "kb_left": [
+   "kb_tl",
+   "kb_bl"
+  ],
+  "kb_right": [
+   "kb_tr",
+   "kb_br"
+  ],
+  "lid_top": [
+   "lid_tl",
+   "lid_tr"
+  ],
+  "lid_left": [
+   "lid_bl",
+   "lid_tl_"
+  ],
+  "lid_right": [
+   "lid_br",
+   "lid_tr_"
+  ],
+  "front": [
+   "base_fl",
+   "base_fr"
+  ],
+  "right": [
+   "base_rb",
+   "base_rf"
+  ],
+  "left": [
+   "base_lb",
+   "base_lf"
+  ]
+ },
+ "faces": {
+  "deck": [
+   "base_lb",
+   "base_rb",
+   "base_rf",
+   "base_fr",
+   "base_fl",
+   "base_lf"
+  ],
+  "lid": [
+   "lid_bl",
+   "lid_br",
+   "lid_tr",
+   "lid_tl"
+  ]
+ },
+ "screen": {
+  "part": "lid",
+  "at": [
+   0,
+   0.00312,
+   0.1279
+  ],
+  "size": [
+   0.3446,
+   0.2317
+  ],
+  "axes": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    -1,
+    0
+   ]
+  ]
+ },
+ "colours": {
+  "Material.003": "#7f7b80",
+  "Material.011": "#4c4a4e"
+ },
+ "about_colours": "Space Black as the phone sees it in a lit room. Silver: #e3e3e3",
+ "hide": [
+  "Material.008"
+ ]
+}

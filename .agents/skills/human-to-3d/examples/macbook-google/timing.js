@@ -1,0 +1,2 @@
+// his words: clip seconds -> film seconds (the clip starts at 0.66 and plays at 1.10x)
+window.TIMING = { dur: 15, lines: {}, words: [['Here', .70, 1.05], ['is', 1.12, 1.24], ['how', 1.26, 1.40], ['I', 1.42, 1.52], ['use', 1.54, 1.72], ['Claude', 1.74, 1.95], ['to', 1.96, 2.15], ['build', 2.18, 2.33], ['a', 2.34, 2.46], ['website', 2.48, 2.78], ['that', 2.80, 3.0], ['will', 3.02, 3.2], ['rank', 3.22, 3.42], ['number', 3.44, 3.6], ['one', 3.62, 3.86], ['on', 3.88, 4.06], ['Google.', 4.08, 4.6]].map(([w, a, b]) => [w, (a - .66) / 1.1, (b - .66) / 1.1, 'hook']) };

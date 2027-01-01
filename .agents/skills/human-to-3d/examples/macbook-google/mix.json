@@ -1,0 +1,86 @@
+{
+ "dur": 13.6667,
+ "voice": [
+  {
+   "file": "sound/f_voice_studio3.wav",
+   "from": 0.66,
+   "to": 4.7,
+   "at": 0,
+   "speed": 1.1
+  }
+ ],
+ "music": {
+  "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/launch_huego.mp3",
+  "from": 0.77,
+  "under": 18,
+  "rise": [
+   [
+    3.6,
+    0.12
+   ]
+  ],
+  "lufs": -15.5,
+  "out": 0.45
+ },
+ "fx": [
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_2.mp3",
+   "at": 1.03,
+   "more": -4
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_1.mp3",
+   "at": 3.98
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/typing.mp3",
+   "at": 4.84,
+   "start": true,
+   "len": 0.52,
+   "more": -2
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/enter_sound.mp3",
+   "at": 5.374420000000001
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_2.mp3",
+   "at": 6.1825600000000005
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/click.mp3",
+   "at": 8.16512
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_2.mp3",
+   "at": 8.843259999999999
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/click.mp3",
+   "at": 9.343259999999999,
+   "more": -3
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/click.mp3",
+   "at": 9.47326,
+   "more": -3
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/click.mp3",
+   "at": 9.60326,
+   "more": -3
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/enter_sound.mp3",
+   "at": 9.83954
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_2.mp3",
+   "at": 11.17582
+  },
+  {
+   "file": "~/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC/woosh_1.mp3",
+   "at": 12.350240000000001
+  }
+ ]
+}

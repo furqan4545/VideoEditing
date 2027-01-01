@@ -1,0 +1,58 @@
+{
+ "name": "bank card, hotel card or ID card",
+ "about": "flat thing held in a hand: x right, y up, z out of the front face; metres; 0 is its middle",
+ "size": [
+  0.0856,
+  0.05398,
+  0.0008
+ ],
+ "points": {
+  "tl": [
+   -0.0428,
+   0.02699,
+   0.0004
+  ],
+  "tr": [
+   0.0428,
+   0.02699,
+   0.0004
+  ],
+  "bl": [
+   -0.0428,
+   -0.02699,
+   0.0004
+  ],
+  "br": [
+   0.0428,
+   -0.02699,
+   0.0004
+  ]
+ },
+ "edges": {
+  "top": [
+   "tl",
+   "tr"
+  ],
+  "bottom": [
+   "bl",
+   "br"
+  ],
+  "left": [
+   "tl",
+   "bl"
+  ],
+  "right": [
+   "tr",
+   "br"
+  ]
+ },
+ "faces": {
+  "front": [
+   "bl",
+   "br",
+   "tr",
+   "tl"
+  ]
+ },
+ "parts": {}
+}

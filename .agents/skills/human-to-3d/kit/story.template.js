@@ -1,0 +1,16 @@
+// The starter film: his clip, the flight, the object turning in the dark with a line of light round it, the way back, his clip again.
+// Fill in the first line, look at it, then build the real 3D part in world(). Worked example: examples/macbook-google/story.js. All calls: references/API.md
+const CLIP = 'me', JOIN = 284, FROM = 0.66, TO = 5.25, SPEED = 1.10, DARK = 4;      // clip seconds; JOIN = frame number of room.py; DARK = seconds in 3D
+window.STORY = (async () => { const K = KIT, T = THREE, { clamp, lerp } = K, sm = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+  await H3D.load({ [CLIP]: `clips/${CLIP}/join_${JOIN}` });
+  const F = H3D.plan([{ live: CLIP, from: FROM, to: 'join', speed: SPEED }, { fly: CLIP, for: 1.25 }, { world: DARK }, { back: CLIP, for: 1.1 }, { live: CLIP, from: 'join', to: TO, speed: 0.5 }]);
+  const [A] = F.fly, [B, C] = F.world, D = F.back[1], m = H3D.meta(CLIP), eye = H3D.rooms[CLIP].src.position.toArray(), at = k => eye.map(v => v * k);      // at(.6): on the line from the phone to the object, 60 % of the way out
+  const def = m.object ? await (await fetch(`objects/${m.object}.json`)).json() : null, P = def ? Object.values(def.points) : [[-.15, 0, 0], [.15, .2, 0]], span = i => Math.max(...P.map(p => p[i])) - Math.min(...P.map(p => p[i])), far = Math.max(span(0) * 3.1, Math.max(span(1), def && def.screen ? .25 : 0) * 2.1);      // how far away the whole object fits a tall picture
+  const mid = def && def.screen ? [0, .09, -.04] : [0, def && def.faces.deck ? span(1) / 2 : 0, 0];
+  H3D.film({
+    cam: [{ t: A, real: CLIP }, { t: A + .5, p: at(.80), l: mid, fov: 60, roll: .04 }, { t: B, p: [0, far * .30, far * .80], l: mid, fov: 50 }, { t: lerp(B, C, .5), p: [far * .62, far * .34, far * .85], l: mid, fov: 44 }, { t: C, p: [far * .08, far * .30, far * .80], l: mid, fov: 50 }, { t: D - .45, p: at(.80), l: mid, fov: 60, roll: .04 }, { t: D, real: CLIP }],
+    async world(g, H) {
+      let body; if (m.object) { const o = await H.object(m.object); for (const k in o.parts) o.parts[k].set(m.angles[k]); if (o.screen && H.rooms[CLIP].screen) await o.screen.picture(H.rooms[CLIP].screen); if (!o.def.model) o.group.add(K.mesh(K.rbox(...o.def.size, Math.min(...o.def.size) * .4), new T.MeshStandardMaterial({ color: '#8d8a8f', roughness: .4, metalness: .6 }))); body = o.group; g.add(body); H.rooms[CLIP].paint(body); }      // it starts out wearing the pixels of the real one
+      const key = K.spot('#e6eeff', 0, [-.6, 1.3, .8], [0, .05, 0], { ang: .55, sh: 2048 }), rimL = K.spot('#6f8dff', 0, [-1.1, .7, -.9], [0, .1, 0], { ang: .7 }), rimR = K.spot('#ff9a5a', 0, [1.2, .8, -.8], [0, .1, 0], { ang: .7 }), dust = K.dust(300, [1.6, 1.2, 1.6], { size: .0016, o: .45 }); dust.position.y = .5; g.add(key, rimL, rimR, dust);
+      const r = Math.max(span(0), .06) * .72, ring = H.line(Array.from({ length: 48 }, (_, i) => [Math.cos(i / 48 * 6.283) * r, .004, Math.sin(i / 48 * 6.283) * r]), { closed: true, r: .0012 }); g.add(ring);
+      return { update(t, { w }) { key.light.intensity = 2.6 * w; rimL.light.intensity = 6 * w; rimR.light.intensity = 5 * w; dust.visible = w > .3; ring.visible = t > B && t < C; ring.head(clamp((t - B) / 1.2) * 1.4); ring.glow(sm(B + 1, B + 1.4, t) * .5 * (1 - sm(C - .4, C, t))); } }; } }); })();
