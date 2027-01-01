@@ -16,6 +16,14 @@ He said every one of these himself, in this film or in the ones before it. They 
 - No memes, no stickers, no particles, no emoji on screen. Engage with an arrow that points at the thing and a card that says what the hard word means.
 - No caption boxes. Small glowing yellow words, a few at a time, as they are said; a soft dark ground under them, never on his mouth.
 
+## The caption of the first 3 seconds (always)
+- **Every video has one caption in its first 3 seconds**: one line that tells the viewer what he gets, like "Watch me rank on google under 60 seconds". He said: "always add caption in the first 3 seconds of the video".
+- His words, letter for letter. He gives no line: take the strongest promise the film really keeps.
+- **Its place and look come from his skill `talkinghead-template-wants-and-needs`** and are never restyled: white Proxima Nova with a black outline, no box, 17 letters a line at most, centred, **straight under his chin**, inside x 140 to 920, never below y 1600, never under the buttons on the right.
+- There from the first frame, gone with a hard swap at second 3 (earlier if he leans in and his mouth would come under it).
+- One text at a time: the spoken captions start when it is gone.
+- `tools/title.py "line one / line two / line three"` measures his chin and makes it. `tools/finish.sh` does not render a film without it.
+
 ## The story
 - **The script he wrote or approved is not changed by a single word.** If something cannot be made the way he asked, stop and say so before the voice or the film is made.
 - **One example from the hook to the end.** Every line grows out of the line before. No jumps, and our own products stay out of it unless the film is about them.

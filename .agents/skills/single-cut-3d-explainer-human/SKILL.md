@@ -21,7 +21,8 @@ The full list, all from him: **[references/rules.md](references/rules.md). Read 
 4. **Every thing opens.** Click, it opens, the next step is inside, shown bigger.
 5. **One example carries the whole film.** One search, one order, one customer. Every step shows the same one.
 6. **Real recordings, real pages, real numbers**, sharp at the size they are shown, full picture, no card on a grey ground, no smeared motion blur.
-7. **Once he approved the script: build it all, fast.** No questions, no check rounds, no test or review agents. Render once, look once, send.
+7. **Always a caption in the first 3 seconds**: what the viewer gets, in his words, straight under his chin, in the place and look of `talkinghead-template-wants-and-needs`.
+8. **Once he approved the script: build it all, fast.** No questions, no check rounds, no test or review agents. Render once, look once, send.
 
 ## How to make one
 
@@ -31,12 +32,13 @@ The full list, all from him: **[references/rules.md](references/rules.md). Read 
 2. **Start the project.** `scripts/new_film.sh ~/Movies/NAME HOOK_CLIP.MOV --flip` (`--flip` = front camera). It sets up `human-to-3d` (the invisible join) and puts the zoom on top.
    Then make the join once, exactly as in [human-to-3d, steps 1 to 3](../human-to-3d/SKILL.md): choose the join frame (right after his line, mouth closed), mark the laptop, run `pose`, `cut`, `path`, `room`.
 3. **Voice.** His mic through the AI Studio finish (`voicestudio`, under 2 dB from his AI voice), 1.10x. The rest in his AI voice, no pause over 0.2 s. `tools/words.py` writes `film/timing.js` from the voice and the text: every opening hangs on a word.
-4. **The list of doors, before any code.** One line per sentence: *what stands at the eye point -> what opens -> what is inside*. [references/doors.md](references/doors.md) has the method and 21 openings that worked. If a sentence has no door, the order is wrong, not the camera.
-5. **Real material.** Recordings at their full size (3000 px wide and more), public pages with `tools/page.py URL OUT` (phone width, 4x sharp, with the boxes of the words). Check every picture for account numbers, e-mail addresses and long account links: cut them out.
-6. **Build the steps** in `film/steps/`, one file per part of the story, all in `config.js`. How to write one: [references/engine.md](references/engine.md). `?own=` and `tools/vstills.py` show single moments while you build.
-7. **The end.** The last step asks: one button at the eye point turns from Follow into the comment with the keyword, then into the thing they get. Keyword and link stay on screen to the last frame, also over him.
-8. **Sound.** `sound/mix.json` (format in `tools/mix.py`): one steady song level under the voice, its drop on the take-off, his click on every opening, all very low.
-9. **`tools/finish.sh TITLE`** mixes, renders (62 s in about a minute), makes a light copy for the phone and puts all of it in `~/Downloads/TITLE`. Add cover, description and the raw / finished voice clip, send everything, open the folder.
+4. **The caption of the first 3 seconds.** `$PY tools/title.py "Watch me rank / on google under / 60 seconds"` (`/` = new line). It measures his chin and puts the line right under it; the film shows it by itself and starts the spoken captions after it.
+5. **The list of doors, before any code.** One line per sentence: *what stands at the eye point -> what opens -> what is inside*. [references/doors.md](references/doors.md) has the method and 21 openings that worked. If a sentence has no door, the order is wrong, not the camera.
+6. **Real material.** Recordings at their full size (3000 px wide and more), public pages with `tools/page.py URL OUT` (phone width, 4x sharp, with the boxes of the words). Check every picture for account numbers, e-mail addresses and long account links: cut them out.
+7. **Build the steps** in `film/steps/`, one file per part of the story, all in `config.js`. How to write one: [references/engine.md](references/engine.md). `?own=` and `tools/vstills.py` show single moments while you build.
+8. **The end.** The last step asks: one button at the eye point turns from Follow into the comment with the keyword, then into the thing they get. Keyword and link stay on screen to the last frame, also over him.
+9. **Sound.** `sound/mix.json` (format in `tools/mix.py`): one steady song level under the voice, its drop on the take-off, his click on every opening, all very low.
+10. **`tools/finish.sh TITLE`** mixes, renders (62 s in about a minute), makes a light copy for the phone and puts all of it in `~/Downloads/TITLE`. Add cover, description and the raw / finished voice clip, send everything, open the folder.
 
 ## Times that worked (62 s film)
 
@@ -45,5 +47,5 @@ Between openings the zoom still creeps (4 to 10 % a second). Zoom-out 0.7 s, out
 
 ## Needs
 
-`human-to-3d` (join, flight, renderer, sound mix), `film3d` (three.js and the laptop), `onetake` (Python, Chromium; its licence is noncommercial), the Python of `film-relight`, and for the voice `voicestudio`. Set up once per Mac with `./setup.sh`.
+`human-to-3d` (join, flight, renderer, sound mix), `talkinghead-template-wants-and-needs` (the opening caption), `film3d` (three.js and the laptop), `onetake` (Python, Chromium; its licence is noncommercial), the Python of `film-relight`, and for the voice `voicestudio`. Set up once per Mac with `./setup.sh`.
 The laptop is "Apple MacBook Pro 16 inch 2021" by jc1245 (CC BY 4.0): put that line in the description.

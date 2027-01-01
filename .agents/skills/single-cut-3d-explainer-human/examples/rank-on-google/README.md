@@ -4,7 +4,7 @@
 
 | Time | He says | At the eye point |
 |---|---|---|
-| 0 - 3.7 | the hook | him, a line of light round his real MacBook |
+| 0 - 3.7 | the hook | him, the caption "Watch me rank on google under 60 seconds" under his chin (0 to 3.0), a line of light round his real MacBook |
 | 3.7 - 5.5 | I created a Google Ads account | past his cheek into the laptop, Google Ads opens |
 | 5.5 - 8.2 | gave Claude access to the keyword planner | real recording: Tools, Planning, **Keyword Planner** opens into the form, the first searches are typed |
 | 8.2 - 13.3 | one hundred thousand keywords | the chip opens into the real results, they bend into a wheel, 104,044, it stops on **merge pdf mac** |
