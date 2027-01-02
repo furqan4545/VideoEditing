@@ -1,0 +1,444 @@
+{
+ "handle": "@build_andlift",
+ "title": "If I owned a clothing shop, I'd get found on Google like this",
+ "idea": "https://www.tiktok.com/@createdbycollective/photo/7670942826875653409 (1,400,000 views, 45,757 saves): \"marketing concepts I would use for a small bakery\". We kept only the \"if it was my shop\" format",
+ "proof": "25 Dec 2026: Thread and Pine is made up. The page was built, published and opened in a throwaway WordPress 7.2 on this Mac (capture.py wp); the address in the window is the made-up shop's. The Google page is a real capture of google.com, signed out. The dress is a drawing I made. Google says suggestions reflect real searches (support.google.com/websearch/answer/7368877) and that alt text is the most important attribute for an image (developers.google.com/search/docs/appearance/google-images). The YummySEO form is live; from this network it asked for a free account.",
+ "slides": [
+  {
+   "type": "cover",
+   "title": [
+    "If I owned a",
+    "clothing shop,",
+    "==I'd get found on==",
+    "==Google like this.=="
+   ],
+   "max": 112,
+   "windows": [
+    {
+     "src": "live.png",
+     "url": "threadandpine.example/linen-dresses",
+     "x": 404,
+     "y": 600,
+     "w": 580,
+     "crop": [
+      0,
+      184,
+      3040,
+      2800
+     ]
+    },
+    {
+     "src": "goog_800.png",
+     "url": "google.com",
+     "x": 96,
+     "y": 720,
+     "w": 336
+    }
+   ],
+   "lens": [
+    {
+     "do": "get",
+     "win": 1,
+     "from": [
+      920,
+      1550
+     ],
+     "px": 860,
+     "at": [
+      322,
+      1150
+     ],
+     "d": 452,
+     "h": 68
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Step 1",
+   "title": "See what buyers type",
+   "windows": [
+    {
+     "src": "goog_800.png",
+     "url": "google.com",
+     "x": 96,
+     "y": 318,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Type what you sell",
+     "at": [
+      470,
+      704
+     ],
+     "box": [
+      624,
+      1148,
+      2108,
+      200
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "Real searches people do",
+     "at": [
+      430,
+      880
+     ],
+     "box": [
+      470,
+      1376,
+      2260,
+      1196
+     ],
+     "line": false
+    }
+   ],
+   "what": "They type what they want, not your shop’s name.",
+   "tint": "#cdc8ff"
+  },
+  {
+   "type": "screen",
+   "step": "Step 2",
+   "title": "Make a page for it",
+   "windows": [
+    {
+     "src": "add.png",
+     "url": "threadandpine.example",
+     "x": 556,
+     "y": 84,
+     "w": 428
+    },
+    {
+     "src": "title.png",
+     "url": "threadandpine.example/wp-admin",
+     "x": 96,
+     "y": 512,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Click Add Page",
+     "at": [
+      640,
+      232
+     ],
+     "win": 0,
+     "box": [
+      509,
+      200,
+      340,
+      128
+     ],
+     "cur": [
+      0.8,
+      0.6
+     ]
+    },
+    {
+     "n": 2,
+     "do": "type",
+     "say": "Type what, where and price",
+     "at": [
+      130,
+      985
+     ],
+     "box": [
+      96,
+      640,
+      1888,
+      144
+     ],
+     "line": false
+    }
+   ],
+   "what": "One page for one thing. This is WordPress.",
+   "lens": [
+    {
+     "do": "type",
+     "from": [
+      960,
+      712
+     ],
+     "px": 1760,
+     "at": [
+      506,
+      884
+     ],
+     "d": 770,
+     "h": 92
+    }
+   ],
+   "tint": "#ffbfd8"
+  },
+  {
+   "type": "screen",
+   "step": "Step 3",
+   "title": "Write what they ask",
+   "windows": [
+    {
+     "src": "words_640.png",
+     "url": "threadandpine.example/wp-admin",
+     "x": 96,
+     "y": 318,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Cloth, sizes and price",
+     "at": [
+      440,
+      816
+     ],
+     "box": [
+      96,
+      1106,
+      2368,
+      230
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "type",
+     "say": "Their question",
+     "at": [
+      560,
+      896
+     ],
+     "box": [
+      96,
+      1464,
+      1100,
+      133
+     ],
+     "line": false
+    },
+    {
+     "n": 3,
+     "do": "type",
+     "say": "Your short answer",
+     "at": [
+      440,
+      1022
+     ],
+     "box": [
+      96,
+      1693,
+      2368,
+      230
+     ],
+     "line": false
+    }
+   ],
+   "what": "Every clothing buyer asks about the size.",
+   "tint": "#adf0d2"
+  },
+  {
+   "type": "screen",
+   "step": "Step 4",
+   "title": "Describe the photo",
+   "windows": [
+    {
+     "src": "alt.png",
+     "url": "threadandpine.example/wp-admin",
+     "x": 96,
+     "y": 318,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Click your photo",
+     "at": [
+      140,
+      1080
+     ],
+     "box": [
+      96,
+      941,
+      1888,
+      1888
+     ],
+     "cur": [
+      0.62,
+      0.42
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "type",
+     "say": "Say what you see",
+     "at": [
+      560,
+      776
+     ],
+     "box": [
+      2144,
+      1694,
+      992,
+      400
+     ]
+    }
+   ],
+   "what": "Google reads these words to understand it.",
+   "lens": [
+    {
+     "do": "type",
+     "from": [
+      2560,
+      1848
+     ],
+     "px": 820,
+     "at": [
+      770,
+      1072
+     ],
+     "d": 420,
+     "h": 128
+    }
+   ],
+   "tint": "#bccaff"
+  },
+  {
+   "type": "screen",
+   "step": "Step 5",
+   "title": "Put it online",
+   "windows": [
+    {
+     "src": "publish.png",
+     "url": "threadandpine.example",
+     "x": 556,
+     "y": 84,
+     "w": 428
+    },
+    {
+     "src": "live_low.png",
+     "url": "threadandpine.example/linen-dresses",
+     "x": 96,
+     "y": 512,
+     "w": 888,
+     "crop": [
+      0,
+      184,
+      3040,
+      2208
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Click Publish, twice",
+     "at": [
+      590,
+      220
+     ],
+     "win": 0,
+     "box": [
+      2656,
+      192,
+      480,
+      128
+     ],
+     "cur": [
+      0.7,
+      0.6
+     ]
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "A page Google can find",
+     "at": [
+      130,
+      1120
+     ]
+    }
+   ],
+   "what": "Google can take days or weeks to show it.",
+   "tint": "#ffce9e"
+  },
+  {
+   "type": "screen",
+   "step": "Step 6",
+   "title": "Check it for free",
+   "windows": [
+    {
+     "src": "ys_720.png",
+     "url": "yummyseo.com",
+     "x": 96,
+     "y": 366,
+     "w": 888,
+     "crop": [
+      0,
+      0,
+      2880,
+      2150
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Type your website",
+     "at": [
+      580,
+      754
+     ],
+     "box": [
+      800,
+      1060,
+      1280,
+      160
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "click",
+     "say": "Click the button",
+     "at": [
+      560,
+      880
+     ],
+     "box": [
+      800,
+      1284,
+      1280,
+      160
+     ],
+     "cur": [
+      0.3,
+      0.6
+     ],
+     "line": false
+    }
+   ],
+   "icon": "icon_ys.png",
+   "max": 80,
+   "what": "It shows what is broken, and how to fix it.",
+   "says": "We made this one.",
+   "follow": "Follow for more SEO like this.",
+   "follow_y": 1144,
+   "tint": "#ffbdd6"
+  }
+ ]
+}

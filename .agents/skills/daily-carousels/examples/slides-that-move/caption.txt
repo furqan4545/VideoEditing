@@ -1,0 +1,30 @@
+Close PowerPoint. I typed 7 prompts and got a full deck where every slide moves.
+
+Paste them in claude.ai. The free plan can do this too.
+
+What the slides skipped:
+
+🧱 Write "nothing overlaps" in the prompt. In my first chart, the 41 sat on top of the title. With these two words in the prompt, it did not.
+🔠 Ask for very big text. My first 4-step slide had words that were far too small for a phone.
+🎨 Name the background colour every time. If you don't, you get a dark slide, then a white one, then a dark one.
+⏱️ Say how long it takes. "In two seconds" tells Claude exactly what you want, "fast" does not.
+1️⃣ One slide per prompt. Then you can fix one slide and leave the others alone.
+💬 Stay in the same chat. Claude needs to see the six slides to join them.
+⚙️ No slide shows up? Open Settings, then Capabilities, and turn on code execution and file creation.
+🖥️ To fill the screen in Chrome, press F11 on Windows, or Control + Command + F on a Mac.
+📎 Your boss wants a PowerPoint file? Start from the Slides template in Claude. It saves as PowerPoint or PDF, but it is a different tool from these prompts.
+🔢 Bring your own real numbers. Claude draws the chart, it does not know your sales.
+💧 The 3,000 gallons are real. That is one drip every second for a year, says the US water agency, the EPA.
+🗣️ Keep your words short. Put three to six words on a slide and say the rest out loud.
+
+Your slides will look a little different from mine. I changed a few prompts until they worked, and I did not touch what Claude made.
+
+Quick Drip is a made-up plumber, and so are its leaks per month.
+
+Send this to the friend who is still moving boxes in PowerPoint at midnight.
+
+Follow for more like this.
+
+Idea from @agy_duah on TikTok. The prompts and the slides are mine.
+
+#claudeai #powerpoint #presentation #aitools #smallbusiness #marketingtips #productivity

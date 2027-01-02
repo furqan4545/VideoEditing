@@ -1,0 +1,119 @@
+{
+ "handle": "@build_andlift",
+ "title": "Seven Claude prompts that make slides that move",
+ "icon": "claude",
+ "idea": "@agy_duah, 'Goodbye PowerPoint' (175,900 views on 783 followers): prompts only. Ours shows what each prompt really makes, moving.",
+ "proof": "Every prompt was run through Claude (Sonnet) on 2 Jan 2027. The pages are Claude's own answers, unchanged, filmed frame by frame. Weak answers were fixed by changing the prompt, never the answer. The last prompt was run with the six pages in the same chat.",
+ "facts": [
+  {
+   "says": "Artifacts are on the free plan; Slides exports to PowerPoint; the setting that must be on",
+   "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+   "checked": "2027-01-02"
+  },
+  {
+   "says": "One drip a second wastes more than 3,000 gallons a year",
+   "url": "https://www.epa.gov/watersense/fix-leak-week",
+   "checked": "2027-01-02"
+  }
+ ],
+ "slides": [
+  {
+   "type": "wall",
+   "title": [
+    "Close PowerPoint.",
+    "7 Claude prompts make",
+    "==slides that move.=="
+   ],
+   "tiles": [
+    "open",
+    "number",
+    "chart",
+    "steps",
+    "versus",
+    "close"
+   ],
+   "best": {
+    "open": 2.3,
+    "close": 2.1
+   }
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 1 of 7",
+   "title": "The __opening__ slide",
+   "play": "open",
+   "prompt": "Make one full-screen slide as a web page. Title, very big: [Quick Drip]. Under it, big: [Your building, dry by tonight]. A huge drop of water falls, hits the title and throws rings across the screen. Deep blue. Repeat every 3 seconds.",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 5.6
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 2 of 7",
+   "title": "A number that __counts__",
+   "play": "number",
+   "prompt": "Make one full-screen slide as a web page. The screen fills with blue water in two seconds, from the bottom to the top. At the same time a giant white number counts from zero to [3,000]. Big text under it: [gallons a year, lost to one dripping tap].",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 3.6
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 3 of 7",
+   "title": "A chart that __grows__",
+   "play": "chart",
+   "prompt": "Make one full-screen slide as a web page. Title at the top: [Leaks per month in your building]. Four thick blue bars grow one at a time: [Jan 41, Feb 36, Mar 22, Apr 9]. Big numbers above the bars, big months below. The last bar is green. White background. Nothing overlaps.",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 4.6
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 4 of 7",
+   "title": "A plan in __4 steps__",
+   "play": "steps",
+   "prompt": "Make one full-screen slide as a web page. Four big circles in a row, each with a white icon in the middle and big text under it: [You call, We drive, We fix, You sleep]. A thick yellow line runs from left to right and lights them up, one by one. Bright blue background.",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 4.6
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 5 of 7",
+   "title": "Before and __after__",
+   "play": "versus",
+   "prompt": "Make one full-screen slide as a web page. Split it in two halves. Left, dark red: [Before: 3 days]. Right, blue: [With us: 3 hours]. Very big text. Huge round clocks with fast hands. The right clock stops after two seconds and its half turns green.",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 4.6
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 6 of 7",
+   "title": "The __last__ slide",
+   "play": "close",
+   "prompt": "Make one full-screen slide as a web page. Yellow background, black text. Write [Which tap is dripping right now?] one word at a time, each word so big that it fills the screen. Then show [503-555-0142], very big. A tap in the corner keeps dripping.",
+   "where": "Paste this in claude.ai",
+   "get": "You get this slide",
+   "label": "Made by Claude",
+   "to": 5.4
+  },
+  {
+   "type": "loop",
+   "step": "Prompt 7 of 7",
+   "title": "All 6 in __one deck__",
+   "play": "join",
+   "prompt": "Join the 6 slides into one page. The right arrow key goes to the next slide. Every slide starts from zero when it opens.",
+   "where": "Same chat, paste this",
+   "get": "You get one deck",
+   "label": "Made by Claude",
+   "key": "→",
+   "follow": "Follow for more like this."
+  }
+ ]
+}

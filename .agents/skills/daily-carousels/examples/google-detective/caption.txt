@@ -1,0 +1,29 @@
+Google like a detective. Here are 27 things to type into the search box that are not a question.
+
+Save it on your phone, then open google.com and try the first one on a rival.
+
+What the picture skipped:
+
+🚫 No space after the colon. site:nytimes.com works, site: nytimes.com does not.
+🔗 Put two or three together. site:rival.com filetype:pdf after:2026 shows only their newest PDFs.
+📅 Dates can be a year or a full day. Google reads 2026-12-01 and 2026/12/01.
+🔄 after: looks at the last update. An old page with a small fix can show up as new.
+📂 site: also takes one folder. site:rival.com/blog shows only their blog.
+🧮 The number of results is not the real size of a site. Google says site: does not show every page it knows.
+🖼️ imagesize: is for the Images tab. Google says it only works there.
+📵 Use your old phone number in quotes after you move or change it. Every site in that list needs one email from you.
+✍️ Want to write for other blogs? Type your topic and intitle:"write for us".
+🎨 The color picker also lists a metronome, a tuner, a calculator and a dice. They are all free.
+🕵️ You only see what Google already found in public. It is not hacking, and it can't open private pages.
+🧾 Check your own PDFs too, with site:yoursite.com filetype:pdf. Old price lists stay public until you delete them.
+🗂️ The "Web" button under the search box hides the extra boxes and shows plain links.
+
+I typed 11 of these myself today. The rest come from Google's own help pages.
+
+Send this to the friend who finds everything about everyone.
+
+Follow for more like this.
+
+Idea from @cyber_mind_space on Instagram. The list and the picture are mine.
+
+#googletips #googlesearch #seotips #smallbusinesstips #marketingtips #competitoranalysis #productivity

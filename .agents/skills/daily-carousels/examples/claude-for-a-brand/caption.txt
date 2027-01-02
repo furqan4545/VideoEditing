@@ -1,0 +1,28 @@
+Four jobs that eat a clothing brand's afternoon. I gave each one to Claude, once, and I show you exactly what came back.
+
+Open claude.ai. The free plan can make the chart and the banners too.
+
+What the slides skipped:
+
+📏 Measure the dress, not the model. Lay it flat, measure the bust from side to side, then double it.
+🧮 Check the inches yourself. 84 divided by 2.54 is 33.1. All of Claude's were right this time. Check anyway.
+🎨 Give it your real colours. "Green" gets you any green. A colour code from your logo file gets you yours.
+🖼️ For a real photo in the banner, add it to the chat and say where it goes.
+✂️ Banner text too small on a phone? Ask: "Make the smallest words twice as big."
+📝 "Use only these facts" helps, but it still added "soft, lived-in feel". So read every line.
+🙅 Never let it invent a review, a discount or a delivery date.
+💬 Take the buyer's name, address and order number out before you paste their message.
+📦 It wrote that we would send a return label. If you don't do that, fix the reply first.
+🗂️ Did an answer work well? Keep the prompt in a note. Next week you only change the numbers.
+👩‍🎨 A designer still beats it on a big launch. This is for the small jobs that never get done.
+⏱️ The free plan has a limit every few hours. Do the size chart first, it saves you the most questions from buyers.
+
+The shop in the prompts is made up. The answers are real, and I changed nothing in them.
+
+Send this to a friend who runs a small brand.
+
+Follow for more like this.
+
+Idea from @mobileeditingclub on TikTok. The prompts and tests are mine.
+
+#claudeai #clothingbrand #aiformarketing #smallbusiness #marketingtips #graphicdesign #ecommercetips

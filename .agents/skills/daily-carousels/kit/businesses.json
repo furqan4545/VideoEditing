@@ -1,0 +1,410 @@
+[
+ {
+  "name": "Thread and Pine",
+  "trade": "clothing shop",
+  "domain": "threadandpine.example",
+  "job": "Linen Clothing",
+  "city": "Austin",
+  "line": "Linen dresses, shirts and trousers, sewn in small batches. Dresses start at $68.",
+  "button": "See the dresses",
+  "color": "#3b5d50",
+  "services": [
+   {
+    "slug": "linen-dresses",
+    "name": "Linen Dresses",
+    "price": "From $68",
+    "line": "Light dresses for hot days, in sizes XS to 3XL.",
+    "q": "What size should I buy?",
+    "a": "Buy your normal size. The fit is loose. Between two sizes? Take the smaller one."
+   },
+   {
+    "slug": "linen-shirts",
+    "name": "Linen Shirts",
+    "price": "From $54",
+    "line": "Soft shirts for work and weekends.",
+    "q": "Does linen shrink?",
+    "a": "A little. We wash the cloth before we sew, so it stays the same size at home."
+   },
+   {
+    "slug": "returns",
+    "name": "Returns",
+    "price": "Free",
+    "line": "Send it back within 30 days.",
+    "q": "How do returns work?",
+    "a": "Send it back within 30 days. We pay the postage."
+   }
+  ]
+ },
+ {
+  "name": "Copper Comb",
+  "trade": "hair salon",
+  "domain": "coppercomb.example",
+  "job": "Hair Salon",
+  "city": "Denver",
+  "line": "Cuts, color and curls. A cut and blow dry is $60.",
+  "button": "Book a chair",
+  "color": "#8a4b2a",
+  "services": [
+   {
+    "slug": "haircuts",
+    "name": "Haircuts",
+    "price": "From $60",
+    "line": "A wash, a cut and a blow dry. It takes about one hour.",
+    "q": "How much is a haircut?",
+    "a": "A cut and blow dry is $60. A fringe trim is $15."
+   },
+   {
+    "slug": "hair-color",
+    "name": "Hair Color",
+    "price": "From $120",
+    "line": "Roots, highlights and full color.",
+    "q": "How long does hair color take?",
+    "a": "Roots take two hours. Full color takes three."
+   },
+   {
+    "slug": "curly-hair",
+    "name": "Curly Hair",
+    "price": "From $75",
+    "line": "A dry cut made for curls.",
+    "q": "Do you cut curls dry?",
+    "a": "Yes. We cut curls dry, so you see the real shape."
+   }
+  ]
+ },
+ {
+  "name": "Elm Street Dental",
+  "trade": "dentist",
+  "domain": "elmstreetdental.example",
+  "job": "Family Dentist",
+  "city": "Portland",
+  "line": "Check-ups, fillings and tooth whitening. A check-up is $89.",
+  "button": "Book a check-up",
+  "color": "#1f5f8b",
+  "services": [
+   {
+    "slug": "check-ups",
+    "name": "Check-ups",
+    "price": "$89",
+    "line": "A full check, X-rays and a clean. It takes 45 minutes.",
+    "q": "How much is a check-up?",
+    "a": "A check-up is $89. That includes X-rays and a clean."
+   },
+   {
+    "slug": "emergency",
+    "name": "Emergency",
+    "price": "Same day",
+    "line": "Tooth pain today? Call before noon.",
+    "q": "Can I come in today?",
+    "a": "Yes. Call before noon and we see you the same day."
+   },
+   {
+    "slug": "whitening",
+    "name": "Whitening",
+    "price": "From $199",
+    "line": "Whiter teeth in one visit.",
+    "q": "Does whitening hurt?",
+    "a": "Some teeth feel cold for a day. Then it goes away."
+   }
+  ]
+ },
+ {
+  "name": "Happy Tails",
+  "domain": "happytails.example",
+  "job": "Dog Grooming",
+  "city": "Austin",
+  "line": "We wash, cut and brush dogs of every size. Small dogs start at $55.",
+  "button": "Book a visit",
+  "color": "#17624a",
+  "services": [
+   {
+    "slug": "dog-baths",
+    "name": "Dog Baths",
+    "price": "From $35",
+    "line": "A warm bath, a blow dry and a good brush. It takes about one hour.",
+    "q": "How much is a dog bath?",
+    "a": "Small dogs are $35. Big dogs are $60."
+   },
+   {
+    "slug": "haircuts",
+    "name": "Haircuts",
+    "price": "From $55",
+    "line": "A full cut for dogs of every size.",
+    "q": "How long does a haircut take?",
+    "a": "About two hours."
+   },
+   {
+    "slug": "nail-trims",
+    "name": "Nail Trims",
+    "price": "$15",
+    "line": "A quick trim, no bath needed.",
+    "q": "Do I need to book?",
+    "a": "No. Walk in before 4 pm."
+   }
+  ],
+  "trade": "dog groomer"
+ },
+ {
+  "name": "Corner Crumb",
+  "domain": "cornercrumb.example",
+  "job": "Birthday Cakes",
+  "city": "Denver",
+  "line": "We bake fresh cakes in two days. Small cakes start at $45.",
+  "button": "Order a cake",
+  "color": "#a3401f",
+  "services": [
+   {
+    "slug": "birthday-cakes",
+    "name": "Birthday Cakes",
+    "price": "From $45",
+    "line": "Pick a size, a flavour and a name.",
+    "q": "How early should I order?",
+    "a": "Two days before the party."
+   },
+   {
+    "slug": "cupcakes",
+    "name": "Cupcakes",
+    "price": "$4 each",
+    "line": "Six flavours, baked each morning.",
+    "q": "Can I mix flavours?",
+    "a": "Yes, up to four in one box."
+   },
+   {
+    "slug": "bread",
+    "name": "Bread",
+    "price": "From $7",
+    "line": "Sourdough and rye, warm at 8 am.",
+    "q": "Is the bread vegan?",
+    "a": "Yes, both loaves are."
+   }
+  ],
+  "trade": "bakery"
+ },
+ {
+  "name": "Quick Drip",
+  "domain": "quickdrip.example",
+  "job": "Plumber",
+  "city": "Portland",
+  "line": "We fix leaks and blocked drains the same day. Visits start at $89.",
+  "button": "Book a plumber",
+  "color": "#1d4f91",
+  "services": [
+   {
+    "slug": "leak-repair",
+    "name": "Leak Repair",
+    "price": "From $89",
+    "line": "We find the leak and fix it in one visit.",
+    "q": "How fast can you come?",
+    "a": "Most days in under three hours."
+   },
+   {
+    "slug": "drains",
+    "name": "Blocked Drains",
+    "price": "From $120",
+    "line": "We clear the drain and check the pipe.",
+    "q": "Why does my drain smell?",
+    "a": "Food and hair rot inside the pipe."
+   },
+   {
+    "slug": "water-heaters",
+    "name": "Water Heaters",
+    "price": "From $300",
+    "line": "We fix or replace your water heater.",
+    "q": "How long does a new heater take?",
+    "a": "About four hours.",
+    "menu": "Heaters"
+   }
+  ],
+  "trade": "plumber"
+ },
+ {
+  "name": "Slow Morning Yoga",
+  "domain": "slowmorning.example",
+  "job": "Yoga Classes",
+  "city": "Chicago",
+  "line": "Small classes for people who can’t touch their toes. First class is $10.",
+  "button": "Book a class",
+  "color": "#6a4a8c",
+  "services": [
+   {
+    "slug": "beginner-yoga",
+    "name": "Beginner Yoga",
+    "price": "$18",
+    "line": "Ten people, slow moves, no headstands.",
+    "q": "What should I bring?",
+    "a": "Water. We have the mats.",
+    "menu": "Beginner"
+   },
+   {
+    "slug": "back-pain",
+    "name": "Yoga for Back Pain",
+    "price": "$22",
+    "line": "Gentle moves for a stiff back.",
+    "q": "Is it safe with a bad back?",
+    "a": "Ask your doctor first, then tell the teacher.",
+    "menu": "Back Pain"
+   },
+   {
+    "slug": "evening-yoga",
+    "name": "Evening Yoga",
+    "price": "$18",
+    "line": "A calm hour after work.",
+    "q": "What time does it start?",
+    "a": "At 7 pm, Monday to Thursday.",
+    "menu": "Evening"
+   }
+  ],
+  "trade": "yoga studio"
+ },
+ {
+  "name": "Spoke and Chain",
+  "domain": "spokeandchain.example",
+  "job": "Bike Repair",
+  "city": "Seattle",
+  "line": "We fix your bike while you wait. Tune-ups start at $60.",
+  "button": "Book a repair",
+  "color": "#0d6b73",
+  "services": [
+   {
+    "slug": "tune-ups",
+    "name": "Bike Tune-Ups",
+    "price": "From $60",
+    "line": "Brakes, gears and chain in one hour.",
+    "q": "How often do I need one?",
+    "a": "Once a year if you ride each week."
+   },
+   {
+    "slug": "flat-tires",
+    "name": "Flat Tires",
+    "price": "$20",
+    "line": "A new tube in ten minutes.",
+    "q": "Can you fix it today?",
+    "a": "Yes, walk in any time."
+   },
+   {
+    "slug": "e-bikes",
+    "name": "E-Bike Repair",
+    "price": "From $90",
+    "line": "We check the battery and the motor.",
+    "q": "Which e-bikes do you fix?",
+    "a": "Most brands. Call us first."
+   }
+  ],
+  "trade": "bike shop"
+ },
+ {
+  "name": "Bright Side Cleaning",
+  "domain": "brightside.example",
+  "job": "House Cleaning",
+  "city": "Boston",
+  "line": "Two cleaners, two hours, a clean home. Small flats start at $80.",
+  "button": "Book a clean",
+  "color": "#8a5a00",
+  "services": [
+   {
+    "slug": "deep-cleaning",
+    "name": "Deep Cleaning",
+    "price": "From $180",
+    "line": "Oven, fridge, windows and floors.",
+    "q": "How long does it take?",
+    "a": "About four hours for two rooms.",
+    "menu": "Deep"
+   },
+   {
+    "slug": "move-out",
+    "name": "Move-Out Cleaning",
+    "price": "From $220",
+    "line": "We clean so you get your deposit back.",
+    "q": "Do I need to be home?",
+    "a": "No. Leave us a key.",
+    "menu": "Move-Out"
+   },
+   {
+    "slug": "weekly",
+    "name": "Weekly Cleaning",
+    "price": "$80",
+    "line": "The same two people each week.",
+    "q": "Can I skip a week?",
+    "a": "Yes, tell us one day before.",
+    "menu": "Weekly"
+   }
+  ],
+  "trade": "cleaning company"
+ },
+ {
+  "name": "Green Pot",
+  "domain": "greenpot.example",
+  "job": "Plant Shop",
+  "city": "Nashville",
+  "line": "Plants that are hard to kill, with a care card. Small pots start at $12.",
+  "button": "See the plants",
+  "color": "#3a6b1f",
+  "services": [
+   {
+    "slug": "indoor-plants",
+    "name": "Indoor Plants",
+    "price": "From $12",
+    "line": "Twenty plants that like dark rooms.",
+    "q": "Which plant needs the least water?",
+    "a": "A snake plant. Water it once a month.",
+    "menu": "Indoor"
+   },
+   {
+    "slug": "repotting",
+    "name": "Repotting",
+    "price": "$15",
+    "line": "Bring your plant. We give it a new pot.",
+    "q": "When should I repot?",
+    "a": "When roots come out of the bottom."
+   },
+   {
+    "slug": "gifts",
+    "name": "Plant Gifts",
+    "price": "From $25",
+    "line": "Wrapped, with a care card.",
+    "q": "Do you deliver?",
+    "a": "Yes, inside the city.",
+    "menu": "Gifts"
+   }
+  ],
+  "trade": "plant shop"
+ },
+ {
+  "name": "Little Keys",
+  "domain": "littlekeys.example",
+  "job": "Piano Lessons",
+  "city": "San Diego",
+  "line": "Lessons for adults who never played. The first one is $20.",
+  "button": "Book a lesson",
+  "color": "#7a2545",
+  "services": [
+   {
+    "slug": "adult-lessons",
+    "name": "Piano Lessons for Adults",
+    "price": "$45",
+    "line": "One hour, one teacher, one song.",
+    "q": "Am I too old to start?",
+    "a": "No. Our oldest student is 74.",
+    "menu": "Adults"
+   },
+   {
+    "slug": "kids-lessons",
+    "name": "Piano Lessons for Kids",
+    "price": "$35",
+    "line": "Thirty minutes, from age six.",
+    "q": "Do we need a piano?",
+    "a": "A small keyboard is fine at first.",
+    "menu": "Kids"
+   },
+   {
+    "slug": "online",
+    "name": "Online Lessons",
+    "price": "$30",
+    "line": "The same lesson on a video call.",
+    "q": "What do I need?",
+    "a": "A phone and any keyboard.",
+    "menu": "Online"
+   }
+  ],
+  "trade": "piano teacher"
+ }
+]

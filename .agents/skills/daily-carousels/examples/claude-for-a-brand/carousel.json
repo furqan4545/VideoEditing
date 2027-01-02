@@ -1,0 +1,278 @@
+{
+ "handle": "@build_andlift",
+ "title": "How a clothing brand can use Claude this week",
+ "idea": "https://www.tiktok.com/@mobileeditingclub/photo/7620229978365463828 (686,900 views, 44,843 saves): how smart brands use Claude. Theirs shows ideas, ours shows the prompt and the real answer",
+ "proof": "25 Dec 2026: every prompt was run once with Claude Sonnet, no tools (kit/claude.py). The full answers are in answers/. The chart and the banners are the pages Claude wrote, opened in a browser and photographed, nothing changed. The product text and the reply are Claude's exact words, placed on the made-up shop's own page (capture.py); the customer's line is ours. Inches checked: 84/2.54=33.1, 88=34.6, 94=37.0, 100=39.4, 108=42.5, 118=46.5.",
+ "facts": [
+  {
+   "says": "Claude has a free plan, $0, and it can create artifacts",
+   "url": "https://claude.com/pricing",
+   "checked": "2026-12-25"
+  },
+  {
+   "says": "Artifacts are available on Free, Pro, Max, Ultra, Team and Enterprise",
+   "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+   "checked": "2026-12-25"
+  }
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "title": [
+    "4 jobs a clothing",
+    "brand can give",
+    "==to Claude today.=="
+   ],
+   "max": 116,
+   "cols": 2,
+   "y": 528,
+   "wall": [
+    {
+     "src": "chart_long.png"
+    },
+    {
+     "src": "banner.png",
+     "crop": [
+      0,
+      0,
+      1480,
+      917
+     ]
+    },
+    {
+     "src": "product.png"
+    },
+    {
+     "src": "reply.png"
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Job 1 of 4",
+   "title": "Make a size chart",
+   "windows": [
+    {
+     "src": "chart_long.png",
+     "label": "Size chart, made by Claude",
+     "x": 96,
+     "y": 496,
+     "w": 716,
+     "crop": [
+      0,
+      110,
+      1800,
+      1760
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Paste this, with your sizes",
+     "at": [
+      128,
+      245
+     ]
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "A chart in cm and inches",
+     "at": [
+      430,
+      592
+     ]
+    }
+   ],
+   "prompt": "Make a size chart for our linen dress as one HTML page. Sizes XS, S, M, L, XL. Bust: 84, 88, 94, 100, 108 cm. Length: 118 cm. Show cm and inches.",
+   "icon": "icon_claude.png",
+   "zoom": 0.7,
+   "link": "claude.ai",
+   "free": true,
+   "lens": [
+    {
+     "do": "get",
+     "from": [
+      1006,
+      1190
+     ],
+     "px": 240,
+     "at": [
+      850,
+      860
+     ],
+     "d": 236,
+     "box": [
+      925,
+      1128,
+      165,
+      120
+     ]
+    }
+   ],
+   "tint": "#cdc8ff"
+  },
+  {
+   "type": "screen",
+   "step": "Job 2 of 4",
+   "title": "Design a sale banner",
+   "windows": [
+    {
+     "src": "banner.png",
+     "label": "Sale banner, made by Claude",
+     "x": 96,
+     "y": 520,
+     "w": 870,
+     "crop": [
+      0,
+      0,
+      1560,
+      1119
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Paste this, with your sale",
+     "at": [
+      128,
+      245
+     ]
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "3 banners from 1 message",
+     "at": [
+      440,
+      1150
+     ]
+    }
+   ],
+   "prompt": "Design a sale banner for my clothing shop as one HTML page. It says: 20% off linen dresses, this weekend. Show it in 3 shapes: square, story and wide. Use cream, green and black.",
+   "icon": "icon_claude.png",
+   "zoom": 0.7,
+   "link": "claude.ai",
+   "free": true,
+   "tint": "#ffbfd8"
+  },
+  {
+   "type": "screen",
+   "step": "Job 3 of 4",
+   "title": "Write the product text",
+   "windows": [
+    {
+     "src": "product.png",
+     "url": "threadandpine.example/linen-dress",
+     "x": 96,
+     "y": 520,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Paste this, with your facts",
+     "at": [
+      128,
+      245
+     ]
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "Text for your page",
+     "at": [
+      130,
+      1130
+     ]
+    },
+    {
+     "n": 3,
+     "do": "check",
+     "say": "I never said this",
+     "at": [
+      560,
+      747
+     ],
+     "box": [
+      1360,
+      864,
+      640,
+      92
+     ],
+     "line": false
+    }
+   ],
+   "prompt": "Write the product text for our linen dress in 40 words. Use only these facts: washed linen, side pockets, made in small batches, sizes XS to XL, $68. Give me only the text.",
+   "icon": "icon_claude.png",
+   "zoom": 0.7,
+   "link": "claude.ai",
+   "free": true,
+   "tint": "#adf0d2"
+  },
+  {
+   "type": "screen",
+   "step": "Job 4 of 4",
+   "title": "Answer an unhappy buyer",
+   "windows": [
+    {
+     "src": "reply.png",
+     "url": "threadandpine.example/messages",
+     "x": 96,
+     "y": 496,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Paste this, with your offer",
+     "at": [
+      128,
+      245
+     ]
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "A kind reply to send",
+     "at": [
+      120,
+      816
+     ]
+    },
+    {
+     "n": 3,
+     "do": "check",
+     "say": "Can you keep this promise?",
+     "at": [
+      330,
+      1099
+     ],
+     "box": [
+      1097,
+      1501,
+      595,
+      104
+     ]
+    }
+   ],
+   "prompt": "A customer says her dress came late and is too small. Write a kind reply in 30 words. Offer a free return. Give me only the reply.",
+   "icon": "icon_claude.png",
+   "zoom": 0.7,
+   "link": "claude.ai",
+   "free": true,
+   "max": 62,
+   "follow": "Follow for more like this.",
+   "follow_y": 1190,
+   "tint": "#bccaff"
+  }
+ ]
+}

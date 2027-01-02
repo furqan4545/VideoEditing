@@ -1,0 +1,670 @@
+{
+ "handle": "@build_andlift",
+ "title": "6 free apps that do the job of paid ones",
+ "idea": "https://www.tiktok.com/@will.ai.m/photo/7661613129402551565 (223,400 views, 16,474 saves): free repos doing what paid software does",
+ "proof": "25 Dec 2026: every tool opened and used in a clean browser with no account. Squoosh: its own sample photo, 2.79 MB to 862 kB. Hoppscotch: echo.hoppscotch.io answered 200 OK. BentoPDF: two made-up invoices, merged.pdf downloaded. YummyOrange: the live demo on yummyorange.com, lake.png to lake.jpg. YummySEO: the form is live; the result picture is a real run on yummyorange.com from the YummySEO guide. An audit asked for a free account from this network.",
+ "tools": [
+  {
+   "name": "Excalidraw",
+   "link": "excalidraw.com",
+   "license": "MIT"
+  },
+  {
+   "name": "Squoosh",
+   "link": "squoosh.app",
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "Hoppscotch",
+   "link": "hoppscotch.io",
+   "license": "MIT"
+  },
+  {
+   "name": "BentoPDF",
+   "link": "bentopdf.com",
+   "license": "AGPL-3.0"
+  },
+  {
+   "name": "YummySEO",
+   "link": "yummyseo.com",
+   "license": "MIT",
+   "ours": true
+  },
+  {
+   "name": "YummyOrange",
+   "link": "yummyorange.com",
+   "license": "MIT",
+   "ours": true
+  }
+ ],
+ "facts": [
+  {
+   "says": "Miro Starter is $8 a month per member, billed yearly. Free has 3 editable boards",
+   "url": "https://miro.com/pricing/",
+   "checked": "2026-12-25"
+  },
+  {
+   "says": "TinyPNG Web Pro is $3.25 a month, billed yearly. Free: 20 compressions, 5 MB per image",
+   "url": "https://tinypng.com/pricing",
+   "checked": "2026-12-25"
+  },
+  {
+   "says": "Postman Solo is $9 a month, billed yearly",
+   "url": "https://www.postman.com/pricing/",
+   "checked": "2026-12-25"
+  },
+  {
+   "says": "Licences read from the GitHub API",
+   "url": "https://api.github.com/repos/excalidraw/excalidraw",
+   "checked": "2026-12-25"
+  }
+ ],
+ "slides": [
+  {
+   "type": "cover",
+   "title": [
+    "6 free apps",
+    "that do the job",
+    "==of paid ones.=="
+   ],
+   "y": 565,
+   "wall": [
+    {
+     "src": "ex_720.png",
+     "icon": "icon_ex.png"
+    },
+    {
+     "src": "sq_960.png",
+     "icon": "icon_sq.png"
+    },
+    {
+     "src": "hp_720.png",
+     "icon": "icon_hp.png",
+     "zoom": 1.24
+    },
+    {
+     "src": "bp0_620.png",
+     "icon": "icon_bp.png",
+     "icon_bg": "#111827"
+    },
+    {
+     "src": "ys_520.png",
+     "icon": "icon_ys.png"
+    },
+    {
+     "src": "yo_960.png",
+     "icon": "icon_yo.png",
+     "zoom": 1.24
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 1 of 6",
+   "icon": "icon_ex.png",
+   "title": "Excalidraw",
+   "what": "A board to draw your plans.",
+   "was": "Miro Starter, $8 a month",
+   "tint": "#cdc8ff",
+   "windows": [
+    {
+     "src": "ex_720.png",
+     "url": "excalidraw.com",
+     "x": 96,
+     "y": 385,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Click the square",
+     "at": [
+      476,
+      548
+     ],
+     "box": [
+      876,
+      80,
+      144,
+      144
+     ],
+     "cur": [
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "n": 2,
+     "do": "click",
+     "say": "Drag a box",
+     "at": [
+      130,
+      1000
+     ],
+     "box": [
+      320,
+      1088,
+      680,
+      404
+     ],
+     "cur": [
+      0.97,
+      0.93
+     ]
+    },
+    {
+     "n": 3,
+     "do": "get",
+     "say": "You get a plan",
+     "at": [
+      606,
+      822
+     ]
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 2 of 6",
+   "icon": "icon_sq.png",
+   "title": "Squoosh",
+   "what": "Makes photos small.",
+   "was": "TinyPNG Pro,|$3.25 a month",
+   "tint": "#ffbfd8",
+   "windows": [
+    {
+     "src": "sq0_620.png",
+     "url": "squoosh.app",
+     "x": 556,
+     "y": 84,
+     "w": 428
+    },
+    {
+     "src": "sq_960.png",
+     "url": "squoosh.app",
+     "x": 96,
+     "y": 498,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Pick a photo",
+     "at": [
+      640,
+      424
+     ],
+     "win": 0,
+     "box": [
+      1010,
+      1190,
+      460,
+      400
+     ],
+     "cur": [
+      0.93,
+      0.42
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "get",
+     "say": "You get a small photo",
+     "at": [
+      120,
+      1098
+     ]
+    },
+    {
+     "n": 3,
+     "do": "click",
+     "say": "Click to save",
+     "at": [
+      590,
+      985
+     ],
+     "box": [
+      3532,
+      2490,
+      250,
+      262
+     ]
+    }
+   ],
+   "lens": [
+    {
+     "do": "get",
+     "from": [
+      2968,
+      2612
+     ],
+     "px": 466,
+     "at": [
+      330,
+      922
+     ],
+     "d": 300,
+     "box": [
+      2776,
+      2516,
+      480,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 3 of 6",
+   "icon": "icon_hp.png",
+   "zoom": 1.24,
+   "title": "Hoppscotch",
+   "what": "Checks if an API works.",
+   "was": "Postman Solo, $9 a month",
+   "tint": "#adf0d2",
+   "windows": [
+    {
+     "src": "hp_720.png",
+     "url": "hoppscotch.io",
+     "x": 96,
+     "y": 385,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Type your API address",
+     "at": [
+      150,
+      530
+     ],
+     "box": [
+      480,
+      620,
+      1370,
+      132
+     ]
+    },
+    {
+     "n": 2,
+     "do": "click",
+     "say": "Click Send",
+     "at": [
+      690,
+      742
+     ],
+     "box": [
+      1864,
+      620,
+      316,
+      132
+     ],
+     "cur": [
+      0.6,
+      0.6
+     ],
+     "line": false
+    },
+    {
+     "n": 3,
+     "do": "get",
+     "say": "You get 200: it works",
+     "at": [
+      470,
+      1150
+     ]
+    }
+   ],
+   "lens": [
+    {
+     "do": "get",
+     "from": [
+      236,
+      1238
+     ],
+     "px": 440,
+     "at": [
+      776,
+      990
+     ],
+     "d": 300,
+     "box": [
+      60,
+      1208,
+      356,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 4 of 6",
+   "icon": "icon_bp.png",
+   "icon_bg": "#111827",
+   "title": "BentoPDF",
+   "what": "Joins your PDFs.",
+   "was": "Adobe Acrobat",
+   "tint": "#bccaff",
+   "windows": [
+    {
+     "src": "bp0_620.png",
+     "url": "bentopdf.com/merge-pdf",
+     "x": 556,
+     "y": 84,
+     "w": 428
+    },
+    {
+     "src": "bp_720.png",
+     "url": "bentopdf.com/merge-pdf",
+     "x": 96,
+     "y": 512,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Pick your PDFs",
+     "at": [
+      600,
+      452
+     ],
+     "win": 0,
+     "box": [
+      136,
+      1272,
+      2208,
+      764
+     ],
+     "cur": [
+      0.72,
+      0.3
+     ],
+     "line": false
+    },
+    {
+     "n": 2,
+     "do": "click",
+     "say": "Click Merge PDFs",
+     "at": [
+      140,
+      990
+     ],
+     "box": [
+      132,
+      1772,
+      2616,
+      192
+     ],
+     "cur": [
+      0.3,
+      0.5
+     ]
+    },
+    {
+     "n": 3,
+     "do": "get",
+     "say": "You get one PDF",
+     "at": [
+      590,
+      1050
+     ]
+    }
+   ],
+   "pages": [
+    {
+     "src": "page2.png",
+     "x": 760,
+     "y": 720,
+     "w": 210
+    },
+    {
+     "src": "page1.png",
+     "x": 690,
+     "y": 770,
+     "w": 210
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 5 of 6",
+   "icon": "icon_ys.png",
+   "title": "YummySEO",
+   "what": "Finds what is broken on your website.",
+   "says": "We made this one.",
+   "tint": "#ffce9e",
+   "windows": [
+    {
+     "src": "ys_520.png",
+     "url": "yummyseo.com",
+     "x": 556,
+     "y": 84,
+     "w": 428,
+     "crop": [
+      0,
+      0,
+      2080,
+      1696
+     ]
+    },
+    {
+     "src": "fix.png",
+     "url": "yummyseo.com",
+     "x": 96,
+     "y": 560,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "type",
+     "say": "Type your website",
+     "at": [
+      590,
+      190
+     ],
+     "win": 0,
+     "box": [
+      400,
+      840,
+      1280,
+      160
+     ]
+    },
+    {
+     "n": 2,
+     "do": "click",
+     "say": "Click the button",
+     "at": [
+      600,
+      432
+     ],
+     "win": 0,
+     "box": [
+      400,
+      1064,
+      1280,
+      160
+     ],
+     "cur": [
+      0.7,
+      0.5
+     ],
+     "line": false
+    },
+    {
+     "n": 3,
+     "do": "get",
+     "say": "You get the problem",
+     "at": [
+      124,
+      772
+     ]
+    },
+    {
+     "n": 4,
+     "do": "get",
+     "say": "You get the fix",
+     "at": [
+      124,
+      962
+     ]
+    }
+   ],
+   "lens": [
+    {
+     "do": "get",
+     "from": [
+      374,
+      519
+     ],
+     "px": 626,
+     "at": [
+      442,
+      896
+     ],
+     "d": 664,
+     "h": 60
+    },
+    {
+     "do": "get",
+     "from": [
+      484,
+      891
+     ],
+     "px": 850,
+     "at": [
+      540,
+      1088
+     ],
+     "d": 834,
+     "h": 74
+    }
+   ]
+  },
+  {
+   "type": "screen",
+   "step": "Tool 6 of 6",
+   "icon": "icon_yo.png",
+   "zoom": 1.24,
+   "title": "YummyOrange",
+   "max": 66,
+   "what": "Turns PNG into JPG, on your Mac.",
+   "says": "We made this one.",
+   "tint": "#ffbdd6",
+   "follow": "Follow for more free tools like this.",
+   "follow_y": 1184,
+   "windows": [
+    {
+     "src": "yo0_800.png",
+     "url": "yummyorange.com",
+     "x": 556,
+     "y": 84,
+     "w": 428
+    },
+    {
+     "src": "yo_960.png",
+     "url": "yummyorange.com",
+     "x": 96,
+     "y": 500,
+     "w": 888
+    }
+   ],
+   "tags": [
+    {
+     "n": 1,
+     "do": "click",
+     "say": "Drag a file",
+     "at": [
+      688,
+      262
+     ],
+     "win": 0,
+     "box": [
+      230,
+      620,
+      330,
+      330
+     ],
+     "cur": [
+      0.8,
+      0.8
+     ]
+    },
+    {
+     "n": 2,
+     "do": "type",
+     "say": "Hold Shift",
+     "at": [
+      704,
+      392
+     ],
+     "win": 0,
+     "box": [
+      746,
+      2032,
+      222,
+      196
+     ],
+     "line": false
+    },
+    {
+     "n": 3,
+     "do": "click",
+     "say": "Let go on JPG",
+     "at": [
+      116,
+      650
+     ],
+     "box": [
+      1560,
+      690,
+      720,
+      300
+     ],
+     "cur": [
+      0.62,
+      0.6
+     ]
+    },
+    {
+     "n": 4,
+     "do": "get",
+     "say": "You get lake.jpg",
+     "at": [
+      590,
+      1000
+     ]
+    }
+   ],
+   "lens": [
+    {
+     "do": "get",
+     "src": "yo1_960.png",
+     "from": [
+      2528,
+      846
+     ],
+     "px": 1010,
+     "at": [
+      786,
+      905
+     ],
+     "d": 384,
+     "h": 146
+    }
+   ]
+  }
+ ]
+}

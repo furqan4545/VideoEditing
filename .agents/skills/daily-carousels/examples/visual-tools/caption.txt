@@ -1,0 +1,29 @@
+6 free apps that do the job of paid ones. All open source, and all six opened without paying anything.
+
+The links, in order: excalidraw.com, squoosh.app, hoppscotch.io, bentopdf.com, yummyseo.com, yummyorange.com
+
+What the slides skipped:
+
+✏️ Excalidraw keeps your drawing in the browser. Save it to a file, or clearing the browser wipes it.
+📋 Miro has a free plan too, with 3 boards you can edit. Excalidraw is for when you need the fourth.
+🖼️ My test photo in Squoosh went from 2.79 MB to 862 kB. I left every setting alone.
+🔒 Squoosh and BentoPDF do the work inside your browser. The file is not sent to a server.
+📏 TinyPNG's free plan stops at 5 MB for one image. Check your biggest photo first.
+🧪 No API to test yet? Type echo.hoppscotch.io. It sends back exactly what you sent.
+🚦 In Hoppscotch, 200 means it worked, 404 means nothing is there, 500 means their side broke.
+📄 In BentoPDF you can drag the files into the right order before you merge them.
+✂️ Need only page 2? Type 2 in the Pages box under that file.
+🍊 YummyOrange needs macOS 13 or newer and an Apple chip. No Windows version yet.
+🔎 YummySEO reads up to 100 pages of your site for free. If it asks you to sign in, the account is free.
+🧾 Open source means anyone can read the code. Five of these are MIT or Apache, so your company can use them too.
+💳 Keep the paid app if your whole team works in it every day. Cancel the one you open twice a month.
+
+We made the last two, YummySEO and YummyOrange. Tell us what breaks and we will fix it.
+
+Send this to a friend who pays for too many apps.
+
+Follow for more free tools like this.
+
+Idea from @will.ai.m on TikTok. I picked other tools and tested each one myself.
+
+#opensource #freetools #github #developer #designtools #productivity #buildinpublic

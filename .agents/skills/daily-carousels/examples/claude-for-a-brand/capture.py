@@ -1,0 +1,20 @@
+"""Each prompt runs once through Claude (kit/claude.py keeps the answer). The answers in words are shown where they are used: on the made-up shop's own page."""
+import sys, pathlib, html, base64
+from concurrent.futures import ThreadPoolExecutor
+H=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(H.parents[3]/".agents/skills/daily-carousels/kit"))
+from claude import Claude
+P={"chart":"Make a size chart for our linen dress as one HTML page. Sizes XS, S, M, L, XL. Bust: 84, 88, 94, 100, 108 cm. Length: 118 cm. Show cm and inches.",
+"banner":"Design a sale banner for my clothing shop as one HTML page. It says: 20% off linen dresses, this weekend. Show it in 3 shapes: square, story and wide. Use cream, green and black.",
+"product":"Write the product text for our linen dress in 40 words. Use only these facts: washed linen, side pockets, made in small batches, sizes XS to XL, $68. Give me only the text.",
+"reply":"A customer says her dress came late and is too small. Write a kind reply in 30 words. Offer a free return. Give me only the reply."}
+dress="data:image/png;base64,"+base64.b64encode((H.parent/"2-trade-page/img/green-linen-dress.png").read_bytes()).decode()
+CSS="*{box-sizing:border-box;margin:0}body{font:18px/1.5 -apple-system,system-ui,sans-serif;color:#1c2420;background:#fff}header{display:flex;justify-content:space-between;padding:16px 26px;border-bottom:1px solid #e6ebe8;font-weight:600}header span{font-weight:500;color:#3d4a44;font-size:15px}"
+def shop(text): return f"""<!doctype html><meta charset=utf8><style>{CSS}main{{display:grid;grid-template-columns:286px 1fr;gap:28px;padding:24px 26px}}img{{width:286px;height:380px;object-fit:cover;border-radius:12px}}h1{{font-size:31px;letter-spacing:-.02em;line-height:1.1}}.p{{font-size:22px;font-weight:600;margin:6px 0 12px}}.t{{font-size:20px;line-height:1.45}}.b{{display:inline-block;margin-top:18px;background:#1f5a43;color:#fff;font-weight:600;padding:11px 24px;border-radius:10px}}</style>
+<header>Thread and Pine<span>Dresses &nbsp; Shirts &nbsp; Contact</span></header><main><img src="{dress}"><div><h1 style="display:flex;justify-content:space-between">Linen dress<span>$68</span></h1><p style="height:66px"></p><p class=t>{html.escape(text,quote=False).replace("a soft, lived-in feel","<span id=soft style=white-space:nowrap>a soft, lived-in feel</span>")}</p><span class=b>Add to bag</span></div></main>"""
+def chat(text): return f"""<!doctype html><meta charset=utf8><style>{CSS}body{{background:#f3f5f4}}main{{padding:26px;display:flex;flex-direction:column;gap:18px}}.m{{max-width:74%;padding:15px 20px;border-radius:20px;font-size:22px;line-height:1.4}}.c{{background:#fff;border:1px solid #dfe5e2;border-bottom-left-radius:6px}}.us{{background:#1f5a43;color:#fff;align-self:flex-end;border-bottom-right-radius:6px;max-width:80%}}.w{{font-size:15px;color:#5d6a64;margin-bottom:-12px}}</style>
+<header>Thread and Pine<span>Messages</span></header><main><p class=w>Customer</p><p class="m c">My dress came late, and it is too small.</p><p class=w style="align-self:flex-end;margin-top:42px">Your shop</p><p class="m us" id=r>{html.escape(text,quote=False).replace("free return label","<span id=label style=white-space:nowrap>free return label</span>")}</p></main>"""
+with Claude(H) as c:
+    with ThreadPoolExecutor(4) as e: A=dict(zip(P,e.map(lambda k:c.ask(k,P[k]),P)))
+    c.page("chart",A["chart"],600,398); c.page("chart_long",A["chart"],600); c.page("banner",A["banner"],560,373); c.page("banner_900",A["banner"],900,560); c._shot("product",shop(A["product"]),720,490,4,{"soft":"#soft"}); c._shot("reply",chat(A["reply"]),720,484,4,{"r":"#r","label":"#label"})
+    g=c.b.new_page(viewport={"width":200,"height":200},device_scale_factor=4)
+    g.set_content("<body style='margin:0;background:transparent'><img src='https://claude.com/icon.svg' style='width:160px;height:160px;display:block'>"); g.wait_for_timeout(1500); g.locator("img").screenshot(path=str(H/"img/icon_claude.png"),omit_background=True)
