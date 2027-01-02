@@ -19,6 +19,8 @@ Source: lana.k.social's "100 hooks" reel (seven screenshots he sent). The lines 
 
 `reel-script` still plans the script. This skill fills the hook in its step 2.
 
+**Then load `opening-hooks-v2`** (2 Jan 2027). This file finds the line, v2 makes it stronger: bold claim, payoff, number, proof.
+
 ## Pick the hook
 
 1. **Say the video in one line:** who watches, what they get, and what true thing we can show (a demo, a number, a story).
@@ -66,10 +68,8 @@ need an opinion Ali really has.
 
 ## Show it to him
 
-The winner is the first line of the `Script | Action` table. Under the script, add only this:
-
-> **Hook:** no. 92, "Don't ___ until ___". One sentence on why it fits this video.
-> **Other hooks to test:** two more filled lines from two other groups, with their numbers.
+Since 2 Jan 2027 he always gets **three hooks to pick from**, each built up from bold claim to proof. Keep the best three filled lines
+from different groups, with their numbers, and take them into `opening-hooks-v2`. Its "Show it to him" part has the table.
 
 If no line passes the gates, say so in one sentence, show the closest one, and offer your own next to it.
 

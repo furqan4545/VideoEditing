@@ -60,8 +60,9 @@ version of an idea: "anyone with a website" before "Shopify SEO managers".
 
 1. **Opening shot**, then the **hook** that fits it. The first 3 seconds matter more than everything after them.
    **Load the `opening-hooks` skill** (his rule, 1 Jan 2027) and take the hook from its bank: fill in about five lines that fit
-   this video, drop the ones that fail its gates, say the rest aloud, and put the best one in the script. List two more under
-   the script as "Other hooks to test", with their numbers. Skip the bank when the hook is his or the reference's.
+   this video, drop the ones that fail its gates, say the rest aloud, and keep the best three. Then **load `opening-hooks-v2`** (his rule,
+   2 Jan 2027) and build each of the three up: bold claim, payoff, number, real proof. Show all three in its table above the script
+   so he can pick one, and finish the script with your own pick. Skip the bank when the hook is his or the reference's.
 2. **The open question.** The hook raises it, and the answer waits. Every 2 or 3 lines, something must still be
    unanswered. When one question closes, open the next one first.
 3. **The body.** Entertain first, then teach: each lesson arrives through something happening on screen, not a
@@ -81,7 +82,9 @@ Ways to hold tension, all of them honest:
 
 Fix every "no" before showing the script.
 
-- [ ] Does the hook come from `opening-hooks` (or is it his own or the reference's), and is its number named under the script?
+- [ ] Are there three hooks above the script, from `opening-hooks` with their numbers, each from bold claim to proof? (Not needed when the
+      hook is his own or the reference's.)
+- [ ] Is every proof line true, or marked with the test it needs?
 - [ ] With the sound off, does second 0 show the hook's own claim?
 - [ ] Is second 0 the thing already going wrong, not the calm moment before it?
 - [ ] Does the first line name the job or the problem in literal words, with no name a stranger doesn't know?
@@ -119,7 +122,7 @@ These always apply, whatever the lessons say:
   send = "Follow for more design tips like this." One ask, at the end. (She asks three times. We don't.)
 - **Tools:** plan one real recorded demo with a before and an after in the picture column. Remakes of a reference with no
   demo get no demo.
-- **Show it as** one finished script in a table with the picture first (`On screen | You say`). No list of concepts. After he approves it, keep only the
+- **Show it as** one finished script in a table with the picture first (`On screen | You say`). No list of concepts, only the three hooks above it. After he approves it, keep only the
   clean lines.
 - **A remake is always shown left and right** (his rule, 2 Jan 2027): `# | HER screen | SHE says | YOUR screen | YOU say`, one row per point, the
   original on the left. Every time, also for a second draft. Never send only our side.
