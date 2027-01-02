@@ -169,16 +169,45 @@ fi
 "$REPO/.agents/skills/film3d/scripts/build_three.sh" >/dev/null ||
   echo "Note: could not build the three.js bundle for film3d. Run: .agents/skills/film3d/scripts/build_three.sh"
 
+# 13d. anatomy: a movement cut open as live anatomy (Nyxera0x/anatomy, MIT). Its example clips, pose images, GIFs and
+#      sound samples are media, so git ignores them; fetch them from the commit we copied. Its own Python venv
+#      (OpenCV, numpy, Pillow) and its npm setup (Playwright's Chromium + three fonts). Run it with
+#      ANATOMY_PY=~/.local/share/anatomy/.venv/bin/python, see "On this Mac" in its SKILL.md.
+AN_SKILL="$REPO/.agents/skills/anatomy"
+AN_COMMIT=72b6016218c2baf768d515b6413506254ed7fa20  # Nyxera0x/anatomy, 30 Nov 2026
+if [ ! -f "$AN_SKILL/models/biceps-curl/clip.mp4" ] || [ ! -f "$AN_SKILL/docs/hero.gif" ]; then
+  tmp="$(mktemp -d)"
+  curl -fsSL "https://github.com/Nyxera0x/anatomy/archive/$AN_COMMIT.tar.gz" | tar -xz -C "$tmp" --strip-components=1
+  rsync -a --include='*/' --include='*.mp4' --include='*.jpg' --include='*.gif' --include='*.ogg' --exclude='*' \
+    "$tmp/" "$AN_SKILL/"
+  rm -rf "$tmp"
+fi
+AN_VENV="$HOME/.local/share/anatomy/.venv"
+[ -x "$AN_VENV/bin/python" ] || uv venv -q --python 3.12 "$AN_VENV"
+uv pip install -q --python "$AN_VENV/bin/python" -r "$AN_SKILL/requirements.txt"
+[ -d "$AN_SKILL/node_modules/playwright" ] || (cd "$AN_SKILL" && npm run setup >/dev/null)
+
 # 13b. talkinghead_yap_v1: the person cut-out for words behind his hair (Robust Video Matting, GPL-3.0; its model downloads on first use).
 RVM_VENV="$HOME/.local/share/rvm/.venv"
 [ -x "$RVM_VENV/bin/python" ] || uv venv -q --python 3.12 "$RVM_VENV"
 uv pip install -q --python "$RVM_VENV/bin/python" torch torchvision pillow numpy
+
+# 13e. Higgsfield CLI: the `higgsfield` command its nine skills use (paid cloud image / video models, needs credits).
+#      Sign in once per Mac yourself: higgsfield auth login
+if [ -x /opt/homebrew/bin/npm ]; then
+  [ -x /opt/homebrew/bin/higgsfield ] || /opt/homebrew/bin/npm install -g --no-audit --no-fund @higgsfield/cli >/dev/null
+fi
 
 # 13f. film-relight: one clip relit from day to a rainy night. Its own Python (torch, OpenCV, Depth Anything V2 Small, which downloads on
 #      first use, about 100 MB). It also uses the cut-out model of step 13b and Apple's video upscaler, which is built into macOS.
 FR_VENV="$HOME/.local/share/film-depth/.venv"
 [ -x "$FR_VENV/bin/python" ] || uv venv -q --python 3.12 "$FR_VENV"
 uv pip install -q --python "$FR_VENV/bin/python" torch torchvision transformers opencv-python-headless scipy pillow numpy soundfile
+
+# 13f. 3d-explainer-faceless-v2: realistic people and scenes in Blender. Its home (~/Movies/3d-explainer-assets, about 4 GB, free) is
+#      filled on demand, not here: .agents/skills/3d-explainer-faceless-v2/scripts/setup_assets.sh   (needs: brew install --cask blender)
+[ -d "$HOME/Movies/3d-explainer-assets/blender-home" ] ||
+  echo "Note: for 3d-explainer-faceless-v2 run .agents/skills/3d-explainer-faceless-v2/scripts/setup_assets.sh"
 
 # 14. Make this repo's other skills work in any folder on this Mac
 #    (~/.agents/skills is read by Codex and others, ~/.claude/skills by Claude Code)

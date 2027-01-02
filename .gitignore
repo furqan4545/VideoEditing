@@ -22,6 +22,16 @@ downloads/
 .agents/skills/real-sfx/library_embeddings.*
 .agents/skills/real-sfx/ambience_steady.json
 
+# anatomy: example media (setup.sh fetches it), its npm deps and its renders
+.agents/skills/anatomy/node_modules/
+.agents/skills/anatomy/anatomy-out/
+.agents/skills/anatomy/docs/*.gif
+.agents/skills/anatomy/models/*/*.jpg
+
+# Kareema's two skills came without a license: they stay on this Mac, never in this public repo
+.agents/skills/motion-skill/
+.agents/skills/talking-short-ae/
+
 # Local helper scripts
 .local/
 

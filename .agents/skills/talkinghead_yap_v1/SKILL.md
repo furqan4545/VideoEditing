@@ -46,7 +46,7 @@ If cut/build.py changes a line's times, run words, build --words, plate, morph, 
 ## The sound (his rules, all measured by the tools)
 
 - **Voice:** `tools/studio.py` first, every time (30 Nov 2026: "always convert our raw mic audio into studio level"). It runs
-  voicestudio's `studio_voice.sh --mic` and keeps the take in sync. `cut/build.py` refuses to run without it. 1.10x, one gain per line.
+  voicestudio's `studio_voice.sh --camera` (the AI Studio finish: AI de-reverb + his AI voice's chain; rule 9 Dec 2026) and keeps the take in sync. `cut/build.py` refuses to run without it. 1.10x, one gain per line.
 - **Pauses:** none over 0.2 s (`cut/build.py` prints them at -30/-35/-40/-45 dB; all must be 0).
 - **Music:** his track, 15 to 16 LU under the voice; a drop lands on a key word (`MUSIC["land"]` in `sound/mix.py`).
 - **Effects:** events in `reel.js` have a kind: `click` (his click.mp3 / enter_sound.mp3), `air` (moves), `soft` (rings, underlines,

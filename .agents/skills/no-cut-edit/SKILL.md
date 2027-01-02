@@ -62,6 +62,8 @@ If the reference folders are gone, re-download them with `video-watch` (links ar
   into the screen and comes out full frame.
 - **Scale dive.** Inside the 3D world, every place is reached by zooming through the object (paper3d `dive: true`
   keys). The camera never passes through solid objects (route around, or go through a screen or opening).
+- **Into the real thing.** When he holds or points at a real object in his clip, the clip itself can become the 3D world: the `human-to-3d` skill
+  (tracked phone camera, a 3D twin wearing the real pixels, no fade). Better than any join above when there is an object to go into.
 
 **Take changes hide only where his face is not on screen:**
 - while the 3D world fills the frame (his voice carries on as voice-over),
