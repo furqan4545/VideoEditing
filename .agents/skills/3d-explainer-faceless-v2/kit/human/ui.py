@@ -1,0 +1,18 @@
+"""the marketer's screen: his two thoughts as an ad that was seen twice"""
+import json, math, asyncio, pathlib
+from PIL import Image, ImageDraw, ImageFilter
+from playwright.async_api import async_playwright
+B=Image.open('clips/billhi/0001.jpg').convert('RGB'); K=B.width/1080; OV=json.load(open('out/oval.json')); D0=300
+for o,i in zip(OV,(14,14)):
+    c,x,y=o['c'],o['x'],o['y']; rx=math.hypot(x[0]-c[0],x[1]-c[1]); ry=math.hypot(y[0]-c[0],y[1]-c[1]); a=math.degrees(math.atan2(x[1]-c[1],x[0]-c[0])); d=int(D0*K); f=Image.open(f'clips/engr/{i:04d}.jpg').resize((d,d),Image.LANCZOS); cy=-.035*D0; m=Image.new('L',(d,d),0); ImageDraw.Draw(m).ellipse((d/2-rx*K,d/2-ry*K-cy*K*-1*-1,d/2+rx*K,d/2+ry*K-cy*K*-1*-1),fill=255); f=f.rotate(-a,Image.BICUBIC,center=(d/2,d/2)); m=m.rotate(-a,center=(d/2,d/2)).filter(ImageFilter.GaussianBlur(1.5)); B.paste(f,(int((c[0]-D0/2)*K),int((c[1]-D0/2-cy*0)*K)),m)
+B.save('out/ad.jpg',quality=94); b=B.copy(); b.thumbnail((700,1244)); b.save('out/adsmall.jpg',quality=88)
+H='''<html><head><style>*{margin:0;box-sizing:border-box}body{width:3072px;height:1914px;background:#f3f4f6;font-family:-apple-system,"SF Pro Display",Helvetica;color:#050607;overflow:hidden}
+.bar{height:150px;background:#fff;border-bottom:3px solid #e3e5ea;display:flex;align-items:center;padding:0 70px;gap:34px;font-size:66px;font-weight:700}.dot{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#2f6bff,#7a3cff)}.bar span{color:#7b818c;font-weight:500}
+.ad{position:absolute;left:110px;top:235px;width:893px;height:1587px;border-radius:40px;overflow:hidden;background:url(out/ad.jpg) 0 0/100% 100%;box-shadow:0 20px 60px rgba(20,24,40,.22)}
+.r{position:absolute;left:1120px;top:235px;right:110px;height:1587px;display:flex;flex-direction:column;gap:42px}.c{background:#fff;border-radius:40px;padding:0 76px;flex:1;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 30px rgba(20,24,40,.07)}.l{font-size:122px;font-weight:600;color:#2f343d;letter-spacing:-1px}.v{font-size:250px;font-weight:800;letter-spacing:-7px;line-height:1.06}
+.hot{background:#ffe4df;box-shadow:inset 0 0 0 11px #c41407,0 8px 30px rgba(20,24,40,.07);flex:1.28}.hot .l{color:#8d0f06;font-weight:700}.hot .v{color:#b80f02;font-size:330px}</style></head><body><div class="bar"><div class="dot"></div>Your campaign<span>Wine for a customer</span></div><div class="ad"></div><div class="r"><div class="c"><div class="l">You spent</div><div class="v">$90</div></div><div class="c"><div class="l">Impressions = thoughts</div><div class="v">2</div></div><div class="c hot"><div class="l">Cost per impression</div><div class="v" id="v">$45.00</div></div></div></body></html>'''
+async def go():
+    pathlib.Path('ui.html').write_text(H)
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=['--allow-file-access-from-files']); g=await b.new_page(viewport=dict(width=3072,height=1914)); await g.goto(pathlib.Path('ui.html').resolve().as_uri()); await g.wait_for_timeout(500); await g.screenshot(path='tex/ui.png'); r=await g.evaluate("(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('v'));const q=r.getBoundingClientRect(),a=document.querySelector('.ad').getBoundingClientRect(),h=document.querySelector('.hot').getBoundingClientRect();return {tip:[(q.right+95)/3072,(q.top+q.height*.60)/1914],ad:[a.left/3072,a.top/1914,a.right/3072,a.bottom/1914],hot:[h.left/3072,h.top/1914,h.right/3072,h.bottom/1914],num:[q.left/3072,q.top/1914,q.right/3072,q.bottom/1914]}})()"); json.dump(r,open('tex/ui.json','w')); print(r); await b.close()
+asyncio.run(go())

@@ -1,0 +1,88 @@
+{
+ "fps": 30,
+ "dur": 7.3,
+ "title": {
+  "html": "Why your name<br>is on the cup ☕",
+  "until": 3.0,
+  "y": 196
+ },
+ "scenes": [
+  {
+   "name": "starter",
+   "frames": 90,
+   "step": 2,
+   "t0": 0.0,
+   "door": "door",
+   "leave": {
+    "at": [
+     2.1,
+     2.92
+    ],
+    "mode": "in"
+   }
+  },
+  {
+   "name": "cafe",
+   "frames": 120,
+   "step": 2,
+   "t0": 2.1,
+   "rate": 1.6
+  }
+ ],
+ "parts": [
+  {
+   "scene": "cafe",
+   "kind": "line",
+   "shape": "ring",
+   "rect": [
+    395,
+    925,
+    605,
+    1135
+   ],
+   "t": 3.45,
+   "until": 4.3
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   "Why does your"
+  ],
+  [
+   0.55,
+   "<b>coffee shop</b>"
+  ],
+  [
+   1.13,
+   "write <b>your name</b>"
+  ],
+  [
+   1.85,
+   "on the cup?"
+  ],
+  [
+   2.55,
+   "Because you"
+  ],
+  [
+   3.1,
+   "<b>come back</b> for it."
+  ],
+  [
+   4.2,
+   ""
+  ]
+ ],
+ "end": {
+  "at": 4.25,
+  "name": "build_andlift",
+  "photo": "img/ali_profile.png"
+ },
+ "sound": {
+  "voice": "audio/voice.wav",
+  "from": 93.37,
+  "gap": 15,
+  "fx": 23
+ }
+}

@@ -1,0 +1,16 @@
+#!/bin/bash
+# the shared home of people, 3D shapes, lights, textures and sounds: ~/Movies/3d-explainer-assets. Only downloads what is missing (free, about 2 GB). All CC0 except where references/objects.md says so
+A=~/Movies/3d-explainer-assets; B=/Applications/Blender.app/Contents/MacOS/Blender; K="$(cd "$(dirname "$0")/.." && pwd)"; mkdir -p "$A"/{dl,hdri,models,tex,sound,img,clips/_json,look}; cd "$A"
+[ -x "$B" ] || { echo "Blender is missing (5.3 or newer): brew install --cask blender"; exit 1; }
+export BLENDER_USER_RESOURCES="$A/blender-home"; U=blender-home/extensions/.user/user_default/mpfb/data
+if [ ! -d "$U/clothes" ]; then
+  [ -s dl/mpfb.zip ] || curl -sL -o dl/mpfb.zip "$(curl -s https://extensions.blender.org/api/v1/extensions/ | python3 -c "import json,sys;print([e['archive_url'] for e in json.load(sys.stdin)['data'] if e['id']=='mpfb'][0])")"
+  mkdir -p blender-home "$U"; "$B" -b --command extension install-file -r user_default -e dl/mpfb.zip
+  for p in makehuman_system_assets skins01 skins02 skins03 hair01 hair02 hair03 haireditor faceunits01 shirts01 shirts02 shirts03 suits01 eyebrows01 eyelashes01 bodyparts01 hands01 glasses01; do [ -s dl/$p.zip ] || { h=$(curl -s "https://static.makehumancommunity.org/assets/assetpacks/$p.html" | grep -oE 'https?://files\.[^" >]*\.zip'); u=$(echo "$h" | grep -i cc0 | head -1); curl -sL -o dl/$p.zip "${u:-$(echo "$h" | head -1)}"; }; unzip -q -o dl/$p.zip -d "$U"; echo "$p"; done
+fi
+for h in brown_photostudio_02 carpentry_shop_02 artist_workshop warm_restaurant warm_restaurant_night cobblestone_street_night goegap_road goegap_soft evening_field sunny_vondelpark; do [ -s hdri/$h.hdr ] || [ $h = goegap_soft ] || curl -sL -o hdri/$h.hdr "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/${h}_4k.hdr"; done
+M=""; for m in Drill_01 brass_candleholders brass_pan_01 brass_pot_01 carved_wooden_plate ceramic_vase_02 food_apple_01 hanging_industrial_lamp lemon measuring_tape_01 pot_enamel_01 potted_plant_04 wooden_bowl_01 shrub_04 tree_small_02 grass_medium_01 grass_medium_02 namaqualand_stones_01; do [ -d models/$m ] || M="$M $m"; done; [ -n "$M" ] && python3 "$K/kit/human/getph.py" $M
+[ -d ~/Movies/film3d-assets/glb ] || echo "film3d's model library is missing (chef's knife, MacBook, phone, old car, megaphone, wood textures): ~/.claude/skills/film3d/scripts/assets.py base"
+S="$HOME/Desktop/MY VIDEO EDITING STUFF/Ali_BG_MUSIC"; for f in click.mp3 enter_sound.mp3 woosh_1.mp3 woosh_2.mp3; do [ -s sound/$f ] || cp "$S/$f" sound/ 2>/dev/null; done; ls sound/song* >/dev/null 2>&1 || cp "$S/Eden Avery - Melting Glass (Royalty Free Music).mp3" "sound/song - Eden Avery - Melting Glass.mp3" 2>/dev/null
+[ -s img/SFNS.ttf ] || cp /System/Library/Fonts/SFNS.ttf img/; [ -s img/TikTokSansVF.ttf ] || cp ~/.claude/skills/*/fonts/TikTokSans*.ttf img/TikTokSansVF.ttf 2>/dev/null
+for f in "$U/clothes" hdri/brown_photostudio_02.hdr models/potted_plant_04 tex/label.png sound/click.mp3 sound/page.wav img/SFNS.ttf img/TikTokSansVF.ttf img/desk.jpg img/ali_profile.png; do [ -e "$f" ] || echo "MISSING $A/$f"; done; ls sound/song* >/dev/null 2>&1 || echo "MISSING the song in $A/sound"; echo "assets: $(ls models | wc -l | tr -d ' ') models, $(ls hdri | wc -l | tr -d ' ') lights, $(ls clips | grep -v _json | wc -l | tr -d ' ') finished scenes"
