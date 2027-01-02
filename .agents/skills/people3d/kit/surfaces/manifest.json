@@ -1,0 +1,67 @@
+{
+ "licence": "CC0 1.0 (https://polyhaven.com/license)",
+ "from": "Poly Haven, 1k Diffuse and OpenGL normal maps, fetched 26 December 2026",
+ "changed": "make.py keeps the relief and the light and dark, without the colours",
+ "files": {
+  "jersey.jpg": {
+   "scan": "jogging_melange",
+   "url": "https://polyhaven.com/a/jogging_melange",
+   "by": [
+    "colormass",
+    "Rico Cilliers"
+   ]
+  },
+  "denim.jpg": {
+   "scan": "denmin_fabric_02",
+   "url": "https://polyhaven.com/a/denmin_fabric_02",
+   "by": [
+    "Rob Tuytel"
+   ]
+  },
+  "linen.jpg": {
+   "scan": "rough_linen",
+   "url": "https://polyhaven.com/a/rough_linen",
+   "by": [
+    "colormass",
+    "Rico Cilliers"
+   ]
+  },
+  "oak.jpg": {
+   "scan": "oak_veneer_01",
+   "url": "https://polyhaven.com/a/oak_veneer_01",
+   "by": [
+    "Jenelle van Heerden"
+   ]
+  },
+  "leather.jpg": {
+   "scan": "leather_white",
+   "url": "https://polyhaven.com/a/leather_white",
+   "by": [
+    "Rob Tuytel"
+   ]
+  },
+  "concrete.jpg": {
+   "scan": "concrete_floor_02",
+   "url": "https://polyhaven.com/a/concrete_floor_02",
+   "by": [
+    "Rob Tuytel"
+   ]
+  },
+  "rock.jpg": {
+   "scan": "rock_face_03",
+   "url": "https://polyhaven.com/a/rock_face_03",
+   "by": [
+    "Dario Barresi",
+    "Rico Cilliers"
+   ]
+  },
+  "asphalt.jpg": {
+   "scan": "asphalt_04",
+   "url": "https://polyhaven.com/a/asphalt_04",
+   "by": [
+    "Jenelle van Heerden",
+    "Sergej Majboroda"
+   ]
+  }
+ }
+}
