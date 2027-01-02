@@ -1,0 +1,175 @@
+{
+ "dna": "ink",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "planes": {
+  "narr": "top: 5%; left: 10%; width: 80%; height: 18.5%; text-align: center;",
+  "hero": "top: 15%; left: 9.3%; width: 81.4%; text-align: center;"
+ },
+ "blocks": [
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "In",
+      "the",
+      "world"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "full",
+      "of",
+      "delicious,"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "scrumptious",
+      "food,"
+     ],
+     "css": "font-size: calc(0.04*var(--h)); font-weight: 900;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "there",
+      "are",
+      "only"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "2%",
+      "men"
+     ],
+     "css": "font-size: calc(0.042*var(--h)); font-weight: 900;"
+    },
+    {
+     "words": [
+      "in",
+      "the",
+      "world"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "who",
+      "are",
+      "around"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "10%",
+      "body",
+      "fat."
+     ],
+     "css": "font-size: calc(0.042*var(--h)); font-weight: 900;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "It",
+      "just",
+      "surprises",
+      "me"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "so",
+      "much"
+     ],
+     "css": "font-size: calc(0.04*var(--h)); font-weight: 900;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "that",
+      "if",
+      "you",
+      "just"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "get",
+      "down",
+      "to"
+     ],
+     "css": "font-size: calc(0.026*var(--h)); font-weight: 500;"
+    },
+    {
+     "words": [
+      "10%",
+      "body",
+      "fat,"
+     ],
+     "css": "font-size: calc(0.042*var(--h)); font-weight: 900;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "you",
+      "are",
+      "among"
+     ],
+     "css": "font-size: calc(0.03*var(--h)); font-weight: 500;"
+    }
+   ]
+  },
+  {
+   "plane": "narr",
+   "flip": true,
+   "lines": [
+    {
+     "words": [
+      "top",
+      "2%",
+      "men."
+     ],
+     "hero": true,
+     "css": "font-size: calc(0.07*var(--h)); font-weight: 900;"
+    }
+   ]
+  }
+ ],
+ "heroMaxWidth": 0.81
+}
