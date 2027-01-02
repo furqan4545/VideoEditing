@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>filmed explainer</title>
+<style>
+  @font-face { font-family: "TTS"; src: url(fonts/TikTokSansVF.ttf); font-weight: 300 900; font-stretch: 75% 150%; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+  #stage { position: absolute; inset: 0; overflow: hidden; font-family: "SF Pro Text", -apple-system, sans-serif; color: #111; }
+  .abs, .lay, .win, .cam, .sh, .card, .cam > * { position: absolute; }
+  .lay, .win { inset: 0; overflow: hidden; } .win { transform-origin: 0 0; display: none; }
+  .cam { left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+  .sh { left: 0; top: 0; box-shadow: 0 30px 90px rgba(0,0,0,.42), 0 6px 22px rgba(0,0,0,.25); display: none; }
+  img { display: block; }
+  /* order, back to front: his room, things behind his head, his head, the worlds (.win, in the order of the page) */
+  #F { z-index: 0; } #behind { z-index: 1; } #over { z-index: 2; } .win, .sh { z-index: 3; }
+  .fw { position: absolute; inset: 0; transform-origin: 0 0; } .fw > img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ovc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  .pill { position: absolute; left: 540px; height: 96px; border-radius: 48px; overflow: hidden; text-align: center; font: 700 42px/96px TTS; box-shadow: 0 16px 44px rgba(0,0,0,.3); letter-spacing: -.4px; white-space: nowrap; display: none; } .pill div { position: absolute; inset: 0; }
+  /* the desk */
+  .desk { left: -4000px; top: -4000px; width: 16000px; height: 16000px; background: url(img/desk.jpg) 0 0 / 1300px 1625px; }
+  .card { background: #fff; overflow: hidden; transform-origin: 50% 50%; box-shadow: 0 26px 60px rgba(40,30,20,.26), 0 4px 12px rgba(40,30,20,.16); border-radius: 22px; } .card > img { position: absolute; left: 0; top: 0; }
+  .mk { position: absolute; background: rgba(255, 214, 0, .58); mix-blend-mode: multiply; border-radius: 4px; transform-origin: 0 50%; }
+  .tag { position: absolute; font: 800 34px/1 TTS; background: #fff; color: #111; padding: 13px 22px 15px; border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.18); white-space: nowrap; }
+  .bar { position: absolute; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; overflow: hidden; } .num { position: absolute; font: 900 96px/1 TTS; letter-spacing: -3px; text-align: center; font-variant-numeric: tabular-nums; } .lab { position: absolute; font: 700 38px/1.1 TTS; text-align: center; letter-spacing: -.4px; }
+  .stop { position: absolute; perspective: 1800px; } .stop .in { position: absolute; inset: 0; transform-style: preserve-3d; } .stop .bk { transform: rotateY(180deg); }
+  .stop .fc { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 22px 50px rgba(40,30,20,.28), 0 4px 12px rgba(40,30,20,.16); }
+  .big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 220px/1 TTS; }
+  .field { position: absolute; height: 84px; border-radius: 42px; background: #fff; box-shadow: 0 0 0 1.6px #dcdfe4, 0 6px 20px rgba(32,33,36,.16); font: 500 32px/84px "SF Pro Text", -apple-system, sans-serif; padding-left: 34px; box-sizing: border-box; white-space: pre; } .field i { display: inline-block; width: 3px; height: 40px; background: #111; vertical-align: middle; margin: -4px 0 0 2px; }
+  /* cursors, arrows, words */
+  .cur { position: absolute; left: 0; top: 0; z-index: 60; transform-origin: 0 0; display: none; } .cur svg { position: absolute; left: 0; top: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); overflow: visible; }
+  .cur .nm { position: absolute; left: 34px; top: 44px; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 6px; border-radius: 29px; color: #fff; font: 700 31px/1 TTS; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.28); } .cur .nm img, .cur .nm i { width: 48px; height: 48px; border-radius: 50%; } .cur .nm i { width: 6px; }
+  #ring { position: absolute; z-index: 59; border-radius: 50%; border: 5px solid; display: none; } #ar { position: absolute; left: 0; top: 0; z-index: 57; overflow: visible; }
+  #title { position: absolute; z-index: 108; left: 540px; top: 196px; transform: translateX(-50%); background: #fff; border-radius: 16px; padding: 14px 26px 18px; font: 800 54px/1.1 TTS; letter-spacing: -.9px; white-space: nowrap; box-shadow: 0 10px 34px rgba(0,0,0,.2); }
+  #cap { position: absolute; z-index: 109; inset: 0; pointer-events: none; } #cap .ln { position: absolute; left: 60px; width: 960px; text-align: center; white-space: nowrap; font-family: TTS; font-weight: 700; color: #fff; letter-spacing: -.4px; } #cap .y { color: #ffd60a; } #cap .g { color: #3ee070; }
+  #measure { position: absolute; left: -9999px; top: 0; white-space: nowrap; font-family: TTS; font-weight: 700; font-size: 100px; letter-spacing: -.4px; }
+</style></head>
+<body><div id="stage">
+  <div class="lay" id="F"></div><div class="lay" id="behind"></div><div class="lay" id="over"><img id="ovc" alt=""></div>
+  <!-- one shadow + one window per world; add more pairs for more places (his kitchen, Google, the desk) -->
+  <div class="sh" id="shW"></div><div class="win" id="W" style="background:#efe9e0"><div class="cam" id="Wc"><div class="desk"></div></div></div>
+  <svg id="ar" width="1080" height="1920"></svg><div id="ring"></div><div id="title"></div><div id="cap"></div><span id="measure"></span>
+</div>
+<script src="motion.js"></script><script src="timing.js"></script><script src="track.js"></script><script src="kit.js"></script><script src="film.js"></script>
+</body></html>

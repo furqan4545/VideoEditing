@@ -1,0 +1,133 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Why Shopify gives away business names</title>
+<style>
+  @font-face { font-family: "TTS"; src: url(fonts/TikTokSansVF.ttf); font-weight: 300 900; font-stretch: 75% 150%; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+  #stage { position: absolute; inset: 0; overflow: hidden; font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #111; }
+  .abs, .lay, .win, .cam, .sh, .card, .cam > * { position: absolute; }
+  .lay, .win { inset: 0; overflow: hidden; }
+  #F { z-index: 0; } #addr { z-index: 1 !important; } #over { z-index: 2; } #shM, #M { z-index: 3; } #G { z-index: 4; } #shW, #W { z-index: 5; }
+  .win { transform-origin: 0 0; }
+  .cam { left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+  .sh { left: 0; top: 0; box-shadow: 0 30px 90px rgba(0,0,0,.42), 0 6px 22px rgba(0,0,0,.25); display: none; }
+  img { display: block; }
+
+  /* his takes */
+  .fw { position: absolute; inset: 0; transform-origin: 0 0; }
+  .fw > img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #shopcard { position: absolute; left: 130px; top: 330px; width: 820px; height: 1190px; background: #fff; border-radius: 38px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.28), 0 4px 14px rgba(0,0,0,.14); transform-origin: 410px 1190px; }
+  #shopcard .hd { position: absolute; left: 0; top: 0; width: 820px; height: 108px; background: url(img/shop.jpg) 0 0 / 820px auto no-repeat; z-index: 2; }
+  #shopcard .ls { position: absolute; left: 0; top: 108px; width: 820px; height: 1082px; overflow: hidden; }
+  #shopcard .rw { position: absolute; left: 0; width: 820px; height: 74px; background: url(img/shop.jpg) no-repeat; background-size: 820px auto; }
+
+  /* Maya's column */
+  .vid { position: absolute; }
+  .fea { mask-image: linear-gradient(#0000 0, #000 200px); } #v3 { mask-image: linear-gradient(#0000 0, #000 175px, #000 1430px, #0000 1615px); }
+  .fld { position: absolute; width: 800px; height: 83px; margin: -41.5px 0 0 -400px; background: #fff; border-radius: 42px; box-shadow: 0 0 0 1.6px #dcdfe4, 0 6px 20px rgba(32,33,36,.16); font: 500 34px/83px Arial, sans-serif; color: #8a8f98; }
+  .fld span { position: absolute; left: 60px; } .fld i { position: absolute; left: 44px; top: 22px; width: 3px; height: 40px; background: #111; }
+
+  /* Google */
+  #G { background: #fff; }
+  #home { position: absolute; left: 0; top: 0; width: 540px; height: 960px; transform-origin: 0 0; }
+  #home > img { position: absolute; left: 0; top: 0; width: 540px; height: 960px; }
+  #gstrip { position: absolute; left: 62px; top: 387px; height: 30px; background: url(img/g1.jpg) -62px -387px / 540px 960px; }
+  #gcover { position: absolute; left: 62px; top: 387px; width: 200px; height: 30px; background: #fff; }
+  .caret { position: absolute; width: 1.6px; background: #111; }
+  #serp { position: absolute; left: 0; top: 0; width: 1080px; height: 2400px; background: #fff; }
+  #serp img { position: absolute; left: 75px; top: 20px; width: 933.3px; }
+  .mk { position: absolute; background: rgba(255, 214, 0, .58); mix-blend-mode: multiply; border-radius: 4px; transform-origin: 0 50%; }
+
+  /* the desk */
+  #desk { left: -2600px; top: -3600px; width: 8200px; height: 7600px; background: url(img/desk.jpg) 0 0 / 1300px 1625px; }
+  .card { background: #fff; overflow: hidden; transform-origin: 50% 50%; box-shadow: 0 26px 60px rgba(40,30,20,.26), 0 4px 12px rgba(40,30,20,.16); border-radius: 22px; }
+  .card > img { position: absolute; left: 0; top: 0; width: 540px; }
+  .row { position: absolute; left: 0; width: 540px; height: 56px; background: url(img/shop.jpg) no-repeat; background-size: 540px auto; }
+  .tag { position: absolute; font: 800 34px/1 TTS; background: #fff; color: #111; padding: 13px 22px 15px; border-radius: 999px; box-shadow: 0 8px 22px rgba(0,0,0,.18); white-space: nowrap; }
+
+  /* bars */
+  .bar { position: absolute; border-radius: 18px 18px 0 0; transform-origin: 50% 100%; overflow: hidden; }
+  .num { position: absolute; font: 900 96px/1 TTS; letter-spacing: -3px; text-align: center; font-variant-numeric: tabular-nums; }
+  .lab { position: absolute; font: 700 38px/1.1 TTS; text-align: center; letter-spacing: -.4px; }
+
+  /* the question and the two stops */
+  #q { position: absolute; width: 940px; left: 2530px; top: -1730px; text-align: center; font: 900 76px/1.08 TTS; letter-spacing: -2.2px; }
+  #q span { display: inline-block; position: relative; } #q .hl::before { content: ""; position: absolute; left: -10px; right: -10px; top: 18%; bottom: 2%; background: #ffd60a; border-radius: 10px; z-index: -1; transform: scaleX(var(--m, 0)); transform-origin: 0 50%; }
+  .stop { position: absolute; width: 370px; height: 658px; perspective: 1800px; }
+  .stop .in { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .stop .fc { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 22px 50px rgba(40,30,20,.28), 0 4px 12px rgba(40,30,20,.16); }
+  .stop .bk { transform: rotateY(180deg); }
+  .ph { position: absolute; width: 250px; height: 250px; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(40,30,20,.3); } .ph img { width: 250px; height: 250px; object-fit: cover; }
+  .mc { position: absolute; width: 190px; height: 300px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 16px 36px rgba(40,30,20,.28); }
+  .big { display: flex; align-items: center; justify-content: center; font: 900 220px/1 TTS; }
+
+  /* small pages, 540 x 960 */
+  .pg { position: absolute; left: 0; top: 0; width: 540px; height: 960px; background: #fff; transform-origin: 0 0; transform: scale(.68519); overflow: hidden; font-family: -apple-system, "SF Pro Display", sans-serif; color: #14181b; }
+  .pg h1 { position: absolute; left: 50px; right: 40px; margin: 0; font-weight: 700; font-size: 31px; line-height: 1.08; letter-spacing: -.7px; }
+  .pg .n { position: absolute; left: 50px; font-weight: 700; font-size: 66px; line-height: 1; letter-spacing: -2.4px; font-variant-numeric: tabular-nums; }
+  .pg .r { position: absolute; left: 50px; width: 440px; height: 34px; font-size: 19px; line-height: 24px; font-weight: 500; }
+  .pg .r b { position: absolute; right: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pg .r u { position: absolute; left: 0; bottom: 0; height: 5px; border-radius: 3px; transform-origin: 0 50%; width: 440px; }
+  .pg .cta { position: absolute; left: 0; right: 0; top: 592px; bottom: 0; }
+  .pg .cta h2 { position: absolute; left: 50px; top: 26px; margin: 0; font-size: 34px; letter-spacing: -.8px; font-weight: 700; }
+  .pg .btn { position: absolute; left: 50px; top: 178px; height: 56px; padding: 0 30px; border-radius: 14px; font: 600 21px/56px -apple-system, sans-serif; }
+
+  /* cursors */
+  .cur { position: absolute; left: 0; top: 0; z-index: 60; transform-origin: 0 0; display: none; }
+  .cur svg { position: absolute; left: 0; top: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); overflow: visible; }
+  .cur .nm { position: absolute; left: 34px; top: 44px; height: 58px; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 6px; border-radius: 29px; color: #fff; font: 700 31px/1 TTS; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .cur .nm img { width: 48px; height: 48px; border-radius: 50%; }
+  .ring { position: absolute; z-index: 59; border-radius: 50%; border: 5px solid; display: none; }
+  #tok { position: absolute; z-index: 58; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px #ff3d7f, 0 10px 26px rgba(0,0,0,.35); display: none; }
+  #tok img { width: 96px; }
+  #ar { position: absolute; left: 0; top: 0; z-index: 57; overflow: visible; }
+
+  #title { position: absolute; z-index: 108; left: 540px; top: 196px; transform: translateX(-50%); background: #fff; border-radius: 16px; padding: 14px 26px 18px; font: 800 54px/1.1 TTS; letter-spacing: -.9px; white-space: nowrap; box-shadow: 0 10px 34px rgba(0,0,0,.2); }
+  #addr { position: absolute; z-index: 5; left: 540px; top: 262px; height: 96px; border-radius: 48px; overflow: hidden; text-align: center; font: 700 42px/96px TTS; box-shadow: 0 16px 44px rgba(0,0,0,.3); letter-spacing: -.4px; white-space: nowrap; display: none; }
+  #addr div { position: absolute; inset: 0; }
+  #cap { position: absolute; z-index: 109; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  #cap .ln { position: absolute; left: 60px; width: 960px; text-align: center; white-space: nowrap; font-family: TTS; font-weight: 700; color: #fff; letter-spacing: -.4px; }
+  #cap .y { color: #ffd60a; } #cap .g { color: #3ee070; }
+  #measure { position: absolute; left: -9999px; top: 0; white-space: nowrap; font-family: TTS; font-weight: 700; font-size: 100px; letter-spacing: -.4px; }
+</style></head>
+<body><div id="stage">
+  <div class="lay" id="F">
+    <div class="fw" id="fA"><img class="b"><div id="shopcard"><div class="hd"></div><div class="ls"></div></div><img class="c"></div>
+    <div class="fw" id="fB"><img class="b"><img class="c"></div>
+  </div>
+  <div id="addr"><div class="a1">yourwebsite.com</div><div class="a2">Follow</div><div class="a3">Following</div></div>
+  <div class="lay" id="over" style="pointer-events:none"><img id="ovc" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0"></div>
+
+  <div class="sh" id="shM"></div>
+  <div class="win" id="M" style="background:#c9c0c0"><div class="cam" id="Mc">
+    <img class="vid" id="v1" style="left:-675px;top:0">
+    <img class="vid fea" id="v2" style="left:-675px;top:1400px">
+    <div id="panel" style="left:-1400px;top:4240px;width:2800px;height:1800px;background:linear-gradient(90deg,#c9c9cb 8%,#d4d2d5 50%,#dadadc 85%)"></div>
+    <div id="boxg" style="left:-1170px;top:2840px;width:2160px;height:1620px"><img class="vid fea" id="v3" style="left:0;top:0"></div>
+    <div id="ghost" style="width:370px;height:658px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)"></div>
+    <div class="fld" id="fld"><i></i><span>Business name</span></div>
+  </div></div>
+
+  <div class="win" id="G"><div id="serp"><img src="img/serp.jpg"><div class="mk" id="smk"></div></div>
+    <div class="lay" id="homeC" style="background:#fff"><div id="home"><img src="img/g0.jpg"><img id="g1" src="img/g1.jpg"><div id="gcover"></div><div id="gstrip"></div><div class="caret" id="gcar" style="top:391px;height:21px"></div></div><div id="hline" class="abs" style="left:0;width:1080px;height:2px;background:#e8eaed"></div></div>
+  </div>
+
+  <div class="sh" id="shW"></div>
+  <div class="win" id="W" style="background:#efe9e0"><div class="cam" id="Wc">
+    <div id="desk"></div>
+    <div class="card" id="c_tuts"><img src="img/tuts.jpg"></div><div class="card" id="c_themeisle"><img src="img/themeisle.jpg"></div>
+    <div class="card" id="c_wpshout"><img src="img/wpshout.jpg"></div><div class="card" id="c_flink"><img src="img/flink.jpg"></div>
+    <div class="card" id="c_gdocs"><img src="img/gdocs.jpg"></div><div class="card" id="c_found"><img src="img/found_half.jpg"></div>
+    <svg id="lk" style="left:-1500px;top:-1600px;overflow:visible" width="3600" height="4200" viewBox="-1500 -1600 3600 4200"></svg>
+    <div id="S" style="left:0;top:0;width:540px;height:1760px"></div>
+    <div id="bars" style="left:1800px;top:-730px"></div>
+    <div id="fan"></div><div id="mini"></div><div id="q"></div><div id="stops"></div>
+  </div></div>
+
+  <div id="tok"><img src="img/maya.jpg"></div>
+  <svg id="ar" width="1080" height="1920"></svg>
+  <div id="title">Why is Shopify giving this away? 🤔</div>
+  <div id="cap"></div><span id="measure"></span>
+</div>
+<script src="motion.js"></script><script src="timing.js"></script><script src="track.js"></script><script src="film.js"></script>
+</body></html>
